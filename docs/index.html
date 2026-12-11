@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轻系列 · Easy Series — David 的本地优先开源软件作品集</title>
+  <meta name="description" content="轻系列（Easy Series）是独立开发者 David（@davidzhanghui）打造的 6 款本地优先开源软件作品集：轻阅 EasyLib、轻游 EasyGame、轻订 EasyRSS、轻邮 EasyMail、轻吧 EasyBar、轻雀 EasyLark。" />
+  <meta property="og:title" content="轻系列 · Easy Series — Local-First Open-Source Software Suite" />
+  <meta property="og:description" content="轻于形，重于器。覆盖 macOS、iOS 与 Web 的 6 款克制、本地优先、原生性能开源软件。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://davidzhanghui.github.io/easy-series/assets/previews/easylark.webp" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
+  <style>
+    :root {
+      --paper: #F7F5F0;
+      --paper-2: #EFECE5;
+      --card: #FFFFFF;
+      --ink: #141413;
+      --ink-2: #4A4945;
+      --muted: #76746E;
+      --line: rgba(20, 20, 19, 0.1);
+      --line-strong: rgba(20, 20, 19, 0.2);
+      --accent: #C85A32;
+      --accent-hover: #AF4A25;
+      --accent-soft: rgba(200, 90, 50, 0.1);
+      --nav-bg: rgba(247, 245, 240, 0.86);
+      --code-bg: #F1EFE9;
+      --shadow-sm: 0 2px 10px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 14px 36px rgba(20, 20, 19, 0.08);
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
+      --serif: "Songti SC", "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #0E1116;
+      --paper-2: #151A22;
+      --card: #161B22;
+      --ink: #F1EFEA;
+      --ink-2: #B9B6AF;
+      --muted: #8B8982;
+      --line: rgba(241, 239, 234, 0.1);
+      --line-strong: rgba(241, 239, 234, 0.22);
+      --accent: #E67B52;
+      --accent-hover: #F08D67;
+      --accent-soft: rgba(230, 123, 82, 0.14);
+      --nav-bg: rgba(14, 17, 22, 0.84);
+      --code-bg: #1F2630;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Subtle editorial grid backdrop */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle at 14% 8%, var(--accent-soft), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(120, 130, 145, 0.08), transparent 36%);
+    }
+
+    /* Sticky Navigation */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand small {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 6px;
+    }
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    nav.nav-links a {
+      transition: color 0.15s ease;
+    }
+    nav.nav-links a:hover { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .pill-btn.icon-only { width: 34px; padding: 0; justify-content: center; }
+
+    .gh-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .gh-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .gh-btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 22px;
+    }
+    .hero-kicker .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: end;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.3vw, 3.35rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-desc {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--ink-2);
+      max-width: 610px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* Interactive 6-App Dock */
+    .dock-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .dock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: var(--paper);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      text-align: center;
+    }
+    .dock-item:hover, .dock-item.active {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--card);
+    }
+    .dock-item img {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dock-item strong {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .dock-item span {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Key Facts Strip */
+    .facts {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .fact {
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+    }
+    .fact:last-child { border-right: none; }
+    .fact b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .fact span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      max-width: 600px;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--line-strong); color: var(--ink); }
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* Product Cards Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .p-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+    .p-card.flash {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+    }
+    .p-card[hidden] { display: none; }
+
+    .p-cover {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .p-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .p-card:hover .p-cover img { transform: scale(1.025); }
+    .p-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(20, 20, 19, 0.76);
+      color: #F7F5F0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .badge.ver { background: rgba(200, 90, 50, 0.9); color: #fff; }
+
+    .p-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+    .p-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .p-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .p-title-wrap { min-width: 0; }
+    .p-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .p-tag {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .p-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .p-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .p-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stack {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .p-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .link-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .link-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .link-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .link-btn.primary:hover { background: var(--accent-hover); color: #fff; }
+
+    /* Philosophy */
+    .alt-band {
+      background: var(--paper-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .phil-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .phil-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .phil-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .phil-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .phil-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    /* Comparison Matrix Table */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 760px;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--paper);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    td code {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--code-bg);
+    }
+    .t-app {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+    .t-app img { width: 24px; height: 24px; border-radius: 6px; }
+    .t-links a {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      margin-right: 12px;
+    }
+    .t-links a:hover { text-decoration: underline; }
+
+    /* About Author */
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: var(--paper-2);
+    }
+    .about-body h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 24px;
+    }
+    .about-body p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 640px;
+    }
+    .about-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0 46px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .foot-brand img { width: 22px; height: 22px; border-radius: 6px; }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-links a:hover { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .phil-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-card { grid-template-columns: 1fr; text-align: left; }
+      .about-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    }
+    @media (max-width: 760px) {
+      nav.nav-links { display: none; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(2) { border-right: none; }
+      .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .products-grid { grid-template-columns: 1fr; }
+      .phil-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 36px; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/brand-mark.svg" alt="轻系列 Easy Series" />
+        <span data-i18n="brandName">轻系列</span>
+        <small>EASY SERIES</small>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#products" data-i18n="navProducts">产品矩阵</a>
+        <a href="#philosophy" data-i18n="navPhilosophy">设计哲学</a>
+        <a href="#matrix" data-i18n="navMatrix">产品总览</a>
+        <a href="#about" data-i18n="navAbout">关于作者</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="pill-btn" id="langToggle" type="button">EN</button>
+        <button class="pill-btn icon-only" id="themeToggle" type="button" aria-label="切换深浅色">◐</button>
+        <a class="gh-btn" href="https://github.com/davidzhanghui" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>@davidzhanghui</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-kicker">
+          <span class="dot"></span>
+          <span data-i18n="heroKicker">DAVIDZHANGHUI · 个人开源软件作品集</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 data-i18n-html="heroTitle">轻于形，重于器 ——<br>把<em>控制权</em>留给你的本地优先软件</h1>
+            <p class="hero-desc" data-i18n="heroDesc">
+              你好，我是 David。过去一段时间，我围绕阅读、订阅、邮件、写作、桌面效率与休闲游戏，陆续打磨了 6 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。
+            </p>
+            <div class="hero-ctas">
+              <a class="btn-primary" href="#products" data-i18n="heroCtaBrowse">探索全部 6 款作品 ↓</a>
+              <a class="btn-secondary" href="https://github.com/davidzhanghui/easy-series" target="_blank" rel="noopener" data-i18n="heroCtaRepo">查看本站源码</a>
+            </div>
+          </div>
+
+          <div class="dock-panel" aria-label="Quick app switcher">
+            <div class="dock-head">
+              <span data-i18n="dockLabel">EASY SERIES DOCK · 6 APPS</span>
+              <span data-i18n="dockHint">点击定位作品</span>
+            </div>
+            <div class="dock-grid">
+              <button class="dock-item" type="button" data-jump="easylib">
+                <img src="assets/icons/easylib.svg" alt="EasyLib" />
+                <strong data-i18n="dockLib">轻阅 EasyLib</strong>
+                <span>iOS</span>
+              </button>
+              <button class="dock-item" type="button" data-jump="easygame">
+                <img src="assets/icons/easygame.svg" alt="EasyGame" />
+                <strong data-i18n="dockGame">轻游 EasyGame</strong>
+                <span>Web / Desktop</span>
+              </button>
+              <button class="dock-item" type="button" data-jump="easyrss">
+                <img src="assets/icons/easyrss.svg" alt="EasyRSS" />
+                <strong data-i18n="dockRss">轻订 EasyRSS</strong>
+                <span>Web / PWA</span>
+              </button>
+              <button class="dock-item" type="button" data-jump="easymail">
+                <img src="assets/icons/easymail.svg" alt="EasyMail" />
+                <strong data-i18n="dockMail">轻邮 EasyMail</strong>
+                <span>macOS</span>
+              </button>
+              <button class="dock-item" type="button" data-jump="easybar">
+                <img src="assets/icons/easybar.svg" alt="EasyBar" />
+                <strong data-i18n="dockBar">轻吧 EasyBar</strong>
+                <span>macOS</span>
+              </button>
+              <button class="dock-item" type="button" data-jump="easylark">
+                <img src="assets/icons/easylark.svg" alt="EasyLark" />
+                <strong data-i18n="dockLark">轻雀 EasyLark</strong>
+                <span>macOS</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts">
+          <div class="fact">
+            <b>6</b>
+            <span data-i18n="fact1">已开源的轻系列独立应用</span>
+          </div>
+          <div class="fact">
+            <b>macOS · iOS · Web</b>
+            <span data-i18n="fact2">原生 Swift / Rust 与纯前端覆盖全平台</span>
+          </div>
+          <div class="fact">
+            <b>0</b>
+            <span data-i18n="fact3">云端账号绑定与行为追踪</span>
+          </div>
+          <div class="fact">
+            <b>MIT</b>
+            <span data-i18n="fact4">全部开源，可审计、可自编译</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">PRODUCTS · 轻系列产品矩阵</div>
+            <h2 data-i18n="prodTitle">六件趁手的数字工具</h2>
+            <p class="sec-sub" data-i18n="prodSub">按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。</p>
+          </div>
+          <div class="filters" role="group" aria-label="Platform filter">
+            <button class="filter-pill active" type="button" data-filter="all" data-i18n="fAll">全部 (6)</button>
+            <button class="filter-pill" type="button" data-filter="macos" data-i18n="fMac">macOS (3)</button>
+            <button class="filter-pill" type="button" data-filter="web" data-i18n="fWeb">Web / 桌面 (2)</button>
+            <button class="filter-pill" type="button" data-filter="ios" data-i18n="fIos">iOS (1)</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- 1. EasyLib -->
+          <article class="p-card" id="card-easylib" data-cat="ios">
+            <div class="p-cover">
+              <img src="assets/previews/easylib.webp" alt="EasyLib 轻阅 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">iOS 17+</span>
+                <span class="badge ver">MIT</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easylib.svg" alt="EasyLib icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pLibTitle">轻阅 · EasyLib</h3>
+                  <p class="p-tag" data-i18n="pLibTag">原生 iOS 本地阅读与 AI 伴读工作台</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pLibDesc">零第三方 Swift 依赖的本地优先阅读器。集 EPUB/PDF/TXT 沉浸阅读、在线文库订阅、三协议多模态 AI 伴读（离线 KaTeX/Mermaid）、语音速记与 Wi-Fi 分块传书于一体。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pLibC1">零第三方依赖</span>
+                <span class="chip" data-i18n="pLibC2">三协议 AI 伴读</span>
+                <span class="chip" data-i18n="pLibC3">SHA-256 备份</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">SwiftUI · SwiftData</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easylib/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easylib" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. EasyGame -->
+          <article class="p-card" id="card-easygame" data-cat="web">
+            <div class="p-cover">
+              <img src="assets/previews/easygame.webp" alt="EasyGame 轻游 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">Web · Desktop</span>
+                <span class="badge ver">v0.1.17</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easygame.svg" alt="EasyGame icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pGameTitle">轻游 · EasyGame</h3>
+                  <p class="p-tag" data-i18n="pGameTag">31 款零依赖经典小游戏合集</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pGameDesc">纯原生 HTML/CSS/JS 编写的经典街机与益智合集，零打包构建步骤，浏览器即开即玩；同时提供基于 Tauri v2 的 macOS / Windows / Linux 离线桌面端。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pGameC1">31 款离线游戏</span>
+                <span class="chip" data-i18n="pGameC2">三端桌面包</span>
+                <span class="chip" data-i18n="pGameC3">明暗双主题</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">Vanilla JS · Tauri v2</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easygame/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://awesome-mini-game.vercel.app/" target="_blank" rel="noopener" data-i18n="btnPlay">在线畅玩</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easygame/releases/latest" target="_blank" rel="noopener">Releases</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easygame" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. EasyRSS -->
+          <article class="p-card" id="card-easyrss" data-cat="web">
+            <div class="p-cover">
+              <img src="assets/previews/easyrss.webp" alt="EasyRSS 轻订 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">Web · PWA</span>
+                <span class="badge ver">v1.0.1</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easyrss.svg" alt="EasyRSS icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pRssTitle">轻订 · EasyRSS</h3>
+                  <p class="p-tag" data-i18n="pRssTag">纯前端、本地优先的信笺风 RSS 阅读器</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pRssDesc">所有订阅源、文章正文与阅读状态均存放在浏览器 IndexedDB 中。内置 10 套编辑风护眼主题、全文抓取与 OPML 导入导出，并支持一键挂载自建抓取代理。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pRssC1">10 套护眼主题</span>
+                <span class="chip" data-i18n="pRssC2">IndexedDB 离线</span>
+                <span class="chip" data-i18n="pRssC3">OPML 导入导出</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">React 18 · TypeScript</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easyrss/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://easy-rss.zkf15138.workers.dev" target="_blank" rel="noopener" data-i18n="btnDemo">在线 Demo</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easyrss" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. EasyMail -->
+          <article class="p-card" id="card-easymail" data-cat="macos">
+            <div class="p-cover">
+              <img src="assets/previews/easymail.webp" alt="EasyMail 轻邮 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">macOS 12+</span>
+                <span class="badge ver">v1.2.1</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easymail.svg" alt="EasyMail icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pMailTitle">轻邮 · EasyMail</h3>
+                  <p class="p-tag" data-i18n="pMailTag">Rust + GPUI 原生多账号桌面邮件客户端</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pMailDesc">纯 Rust 与 GPUI 渲染引擎打造的轻量邮件工作台。邮件正文与附件全量沉淀于本地 SQLite FTS5 与 Maildir，支持毫秒级全文检索、多账号切换以及 CLI / MCP 自动化读写。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pMailC1">FTS5 毫秒检索</span>
+                <span class="chip" data-i18n="pMailC2">IMAP/SMTP 多账号</span>
+                <span class="chip" data-i18n="pMailC3">内置 CLI / MCP</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">Rust · GPUI · SQLite</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easymail/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easymail/releases/latest" target="_blank" rel="noopener">Releases</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easymail" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. EasyBar -->
+          <article class="p-card" id="card-easybar" data-cat="macos">
+            <div class="p-cover">
+              <img src="assets/previews/easybar.webp" alt="EasyBar 轻吧 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">macOS 15+</span>
+                <span class="badge ver">v3.8.5</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easybar.svg" alt="EasyBar icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pBarTitle">轻吧 · EasyBar</h3>
+                  <p class="p-tag" data-i18n="pBarTag">选中文字，事就办了 —— macOS 划词工具条</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pBarDesc">纯 Swift 原生菜单栏效率伴侣。选中任意应用中的文本即刻浮现动作条，并自带支持隐私脱敏的 AI 翻译、划词即译、截图 OCR 与 12 模块可定制 Deck 效率台。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pBarC1">划词浮动条</span>
+                <span class="chip" data-i18n="pBarC2">隐私脱敏 AI</span>
+                <span class="chip" data-i18n="pBarC3">12 模块 Deck</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">Pure Swift · AppKit</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easybar/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easybar/releases/latest" target="_blank" rel="noopener">Releases</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easybar" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. EasyLark -->
+          <article class="p-card" id="card-easylark" data-cat="macos">
+            <div class="p-cover">
+              <img src="assets/previews/easylark.webp" alt="EasyLark 轻雀 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">macOS 12+</span>
+                <span class="badge ver">v2.8.1</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easylark.svg" alt="EasyLark icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pLarkTitle">轻雀 · EasyLark</h3>
+                  <p class="p-tag" data-i18n="pLarkTag">轻盈书写，灵雀成篇 —— 本地块级文档编辑器</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pLarkDesc">Rust + GPUI + Metal 直接绘制的纯本地全能文档空间。集块级富文本、60 套可编辑画板模板、Excalidraw 手绘草图、497 函数电子表格及 6 视图 10 万行多维表于单文件 SQLite。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pLarkC1">文档+画板+草图</span>
+                <span class="chip" data-i18n="pLarkC2">497 函数表格</span>
+                <span class="chip" data-i18n="pLarkC3">单文件 SQLite</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">Rust · GPUI · Metal</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easylark/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easylark/releases/latest" target="_blank" rel="noopener">Releases</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easylark" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="alt-band">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">PHILOSOPHY · 设计哲学</div>
+            <h2 data-i18n="philTitle">为什么做「轻系列」？</h2>
+            <p class="sec-sub" data-i18n="philSub">软件越做越重，往往不是为了更好用，而是为了把你留在云端。轻系列试图往相反方向走一步。</p>
+          </div>
+        </div>
+
+        <div class="phil-grid">
+          <div class="phil-card">
+            <div class="phil-num">01 / LOCAL-FIRST</div>
+            <h3 data-i18n="ph1t">本地优先</h3>
+            <p data-i18n="ph1d">文档、邮件、订阅列表与读书笔记首先属于你的硬盘或浏览器存储。没有登录墙，断网也照常工作。</p>
+          </div>
+          <div class="phil-card">
+            <div class="phil-num">02 / NATIVE SPEED</div>
+            <h3 data-i18n="ph2t">原生性能</h3>
+            <p data-i18n="ph2d">桌面端优先使用 Swift 或 Rust + GPUI 直接绘制，Web 端尽量零构建、零冗余依赖，拒绝无谓的资源吞噬。</p>
+          </div>
+          <div class="phil-card">
+            <div class="phil-num">03 / RESTRAINT</div>
+            <h3 data-i18n="ph3t">克制设计</h3>
+            <p data-i18n="ph3d">不为虚荣指标增加花哨弹窗与信息流推荐，把高频路径打磨顺滑，用完即走、不打扰专注。</p>
+          </div>
+          <div class="phil-card">
+            <div class="phil-num">04 / OPEN SOURCE</div>
+            <h3 data-i18n="ph4t">开源透明</h3>
+            <p data-i18n="ph4d">全部代码采用 MIT 协议公开，关键数据格式选用 SQLite、Maildir、OPML 或 Excalidraw 等开放标准，随时可迁移。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">OVERVIEW · 一览表</div>
+            <h2 data-i18n="matTitle">技术栈与存储一览</h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thApp">产品</th>
+                <th data-i18n="thPlat">平台</th>
+                <th data-i18n="thStack">技术栈</th>
+                <th data-i18n="thStore">本地存储</th>
+                <th data-i18n="thVer">最新版本</th>
+                <th data-i18n="thLinks">直达</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easylib.svg" alt="" /><span data-i18n="tLib">轻阅 EasyLib</span></div></td>
+                <td>iOS 17+</td>
+                <td><code>SwiftUI / SwiftData</code></td>
+                <td data-i18n="sLib">本机沙盒 + JSON v2</td>
+                <td><code>MIT</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easylib/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easylib" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easygame.svg" alt="" /><span data-i18n="tGame">轻游 EasyGame</span></div></td>
+                <td>Web · macOS · Win · Linux</td>
+                <td><code>Vanilla JS · Tauri v2</code></td>
+                <td data-i18n="sGame">纯静态 / localStorage</td>
+                <td><code>v0.1.17</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easygame/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://awesome-mini-game.vercel.app/" target="_blank" rel="noopener" data-i18n="lPlay">畅玩</a><a href="https://github.com/davidzhanghui/easygame" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easyrss.svg" alt="" /><span data-i18n="tRss">轻订 EasyRSS</span></div></td>
+                <td>Web / PWA</td>
+                <td><code>React 18 · TypeScript</code></td>
+                <td>IndexedDB + OPML</td>
+                <td><code>v1.0.1</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easyrss/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://easy-rss.zkf15138.workers.dev" target="_blank" rel="noopener">Demo</a><a href="https://github.com/davidzhanghui/easyrss" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easymail.svg" alt="" /><span data-i18n="tMail">轻邮 EasyMail</span></div></td>
+                <td>macOS 12+</td>
+                <td><code>Rust · GPUI</code></td>
+                <td>SQLite FTS5 + Maildir</td>
+                <td><code>v1.2.1</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easymail/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easymail/releases/latest" target="_blank" rel="noopener">DMG</a><a href="https://github.com/davidzhanghui/easymail" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easybar.svg" alt="" /><span data-i18n="tBar">轻吧 EasyBar</span></div></td>
+                <td>macOS 15+</td>
+                <td><code>Pure Swift</code></td>
+                <td data-i18n="sBar">本机 Application Support</td>
+                <td><code>v3.8.5</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easybar/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easybar/releases/latest" target="_blank" rel="noopener">DMG</a><a href="https://github.com/davidzhanghui/easybar" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easylark.svg" alt="" /><span data-i18n="tLark">轻雀 EasyLark</span></div></td>
+                <td>macOS 12+</td>
+                <td><code>Rust · GPUI · Metal</code></td>
+                <td data-i18n="sLark">单文件 SQLite (WAL)</td>
+                <td><code>v2.8.1</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easylark/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easylark/releases/latest" target="_blank" rel="noopener">DMG</a><a href="https://github.com/davidzhanghui/easylark" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="padding-top: 20px;">
+      <div class="wrap">
+        <div class="about-card">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/129151338?v=4" alt="David (@davidzhanghui)" />
+          <div class="about-body">
+            <div class="sec-kicker" style="margin-bottom:4px;">ABOUT MAKER · 关于作者</div>
+            <h2>David (@davidzhanghui)</h2>
+            <p data-i18n="aboutBio">独立开发者与开源爱好者，偏爱 Rust、Swift 与零冗余前端架构。如果你觉得「轻系列」里的某件小工具刚好能替你省下一点时间或减少一点噪音，欢迎在 GitHub 点亮 Star 或提出 Issue。</p>
+          </div>
+          <div class="about-actions">
+            <a class="btn-primary" href="https://github.com/davidzhanghui" target="_blank" rel="noopener" data-i18n="aboutGh">访问 GitHub 主页</a>
+            <a class="btn-secondary" href="https://github.com/davidzhanghui/easy-series" target="_blank" rel="noopener" data-i18n="aboutRepo">本站仓库</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <img src="assets/brand-mark.svg" alt="Easy Series" />
+        <span data-i18n="footText">轻系列 · Easy Series — Built by David (@davidzhanghui) · MIT License</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://davidzhanghui.github.io/easylib/" target="_blank" rel="noopener">轻阅 EasyLib</a>
+        <a href="https://davidzhanghui.github.io/easygame/" target="_blank" rel="noopener">轻游 EasyGame</a>
+        <a href="https://davidzhanghui.github.io/easyrss/" target="_blank" rel="noopener">轻订 EasyRSS</a>
+        <a href="https://davidzhanghui.github.io/easymail/" target="_blank" rel="noopener">轻邮 EasyMail</a>
+        <a href="https://davidzhanghui.github.io/easybar/" target="_blank" rel="noopener">轻吧 EasyBar</a>
+        <a href="https://davidzhanghui.github.io/easylark/" target="_blank" rel="noopener">轻雀 EasyLark</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const I18N = {
+        zh: {
+          brandName: '轻系列',
+          navProducts: '产品矩阵', navPhilosophy: '设计哲学', navMatrix: '产品总览', navAbout: '关于作者',
+          heroKicker: 'DAVIDZHANGHUI · 个人开源软件作品集',
+          heroTitle: '轻于形，重于器 ——<br>把<em>控制权</em>留给你的本地优先软件',
+          heroDesc: '你好，我是 David。过去一段时间，我围绕阅读、订阅、邮件、写作、桌面效率与休闲游戏，陆续打磨了 6 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。',
+          heroCtaBrowse: '探索全部 6 款作品 ↓', heroCtaRepo: '查看本站源码',
+          dockLabel: 'EASY SERIES DOCK · 6 APPS', dockHint: '点击定位作品',
+          dockLib: '轻阅 EasyLib', dockGame: '轻游 EasyGame', dockRss: '轻订 EasyRSS',
+          dockMail: '轻邮 EasyMail', dockBar: '轻吧 EasyBar', dockLark: '轻雀 EasyLark',
+          fact1: '已开源的轻系列独立应用', fact2: '原生 Swift / Rust 与纯前端覆盖全平台',
+          fact3: '云端账号绑定与行为追踪', fact4: '全部开源，可审计、可自编译',
+          prodTitle: '六件趁手的数字工具', prodSub: '按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。',
+          fAll: '全部 (6)', fMac: 'macOS (3)', fWeb: 'Web / 桌面 (2)', fIos: 'iOS (1)',
+          btnSite: '产品主页', btnPlay: '在线畅玩', btnDemo: '在线 Demo',
+          pLibTitle: '轻阅 · EasyLib', pLibTag: '原生 iOS 本地阅读与 AI 伴读工作台',
+          pLibDesc: '零第三方 Swift 依赖的本地优先阅读器。集 EPUB/PDF/TXT 沉浸阅读、在线文库订阅、三协议多模态 AI 伴读（离线 KaTeX/Mermaid）、语音速记与 Wi-Fi 分块传书于一体。',
+          pLibC1: '零第三方依赖', pLibC2: '三协议 AI 伴读', pLibC3: 'SHA-256 备份',
+          pGameTitle: '轻游 · EasyGame', pGameTag: '31 款零依赖经典小游戏合集',
+          pGameDesc: '纯原生 HTML/CSS/JS 编写的经典街机与益智合集，零打包构建步骤，浏览器即开即玩；同时提供基于 Tauri v2 的 macOS / Windows / Linux 离线桌面端。',
+          pGameC1: '31 款离线游戏', pGameC2: '三端桌面包', pGameC3: '明暗双主题',
+          pRssTitle: '轻订 · EasyRSS', pRssTag: '纯前端、本地优先的信笺风 RSS 阅读器',
+          pRssDesc: '所有订阅源、文章正文与阅读状态均存放在浏览器 IndexedDB 中。内置 10 套编辑风护眼主题、全文抓取与 OPML 导入导出，并支持一键挂载自建抓取代理。',
+          pRssC1: '10 套护眼主题', pRssC2: 'IndexedDB 离线', pRssC3: 'OPML 导入导出',
+          pMailTitle: '轻邮 · EasyMail', pMailTag: 'Rust + GPUI 原生多账号桌面邮件客户端',
+          pMailDesc: '纯 Rust 与 GPUI 渲染引擎打造的轻量邮件工作台。邮件正文与附件全量沉淀于本地 SQLite FTS5 与 Maildir，支持毫秒级全文检索、多账号切换以及 CLI / MCP 自动化读写。',
+          pMailC1: 'FTS5 毫秒检索', pMailC2: 'IMAP/SMTP 多账号', pMailC3: '内置 CLI / MCP',
+          pBarTitle: '轻吧 · EasyBar', pBarTag: '选中文字，事就办了 —— macOS 划词工具条',
+          pBarDesc: '纯 Swift 原生菜单栏效率伴侣。选中任意应用中的文本即刻浮现动作条，并自带支持隐私脱敏的 AI 翻译、划词即译、截图 OCR 与 12 模块可定制 Deck 效率台。',
+          pBarC1: '划词浮动条', pBarC2: '隐私脱敏 AI', pBarC3: '12 模块 Deck',
+          pLarkTitle: '轻雀 · EasyLark', pLarkTag: '轻盈书写，灵雀成篇 —— 本地块级文档编辑器',
+          pLarkDesc: 'Rust + GPUI + Metal 直接绘制的纯本地全能文档空间。集块级富文本、60 套可编辑画板模板、Excalidraw 手绘草图、497 函数电子表格及 6 视图 10 万行多维表于单文件 SQLite。',
+          pLarkC1: '文档+画板+草图', pLarkC2: '497 函数表格', pLarkC3: '单文件 SQLite',
+          philTitle: '为什么做「轻系列」？', philSub: '软件越做越重，往往不是为了更好用，而是为了把你留在云端。轻系列试图往相反方向走一步。',
+          ph1t: '本地优先', ph1d: '文档、邮件、订阅列表与读书笔记首先属于你的硬盘或浏览器存储。没有登录墙，断网也照常工作。',
+          ph2t: '原生性能', ph2d: '桌面端优先使用 Swift 或 Rust + GPUI 直接绘制，Web 端尽量零构建、零冗余依赖，拒绝无谓的资源吞噬。',
+          ph3t: '克制设计', ph3d: '不为虚荣指标增加花哨弹窗与信息流推荐，把高频路径打磨顺滑，用完即走、不打扰专注。',
+          ph4t: '开源透明', ph4d: '全部代码采用 MIT 协议公开，关键数据格式选用 SQLite、Maildir、OPML 或 Excalidraw 等开放标准，随时可迁移。',
+          matTitle: '技术栈与存储一览',
+          thApp: '产品', thPlat: '平台', thStack: '技术栈', thStore: '本地存储', thVer: '最新版本', thLinks: '直达',
+          tLib: '轻阅 EasyLib', tGame: '轻游 EasyGame', tRss: '轻订 EasyRSS',
+          tMail: '轻邮 EasyMail', tBar: '轻吧 EasyBar', tLark: '轻雀 EasyLark',
+          sLib: '本机沙盒 + JSON v2', sGame: '纯静态 / localStorage',
+          sBar: '本机 Application Support', sLark: '单文件 SQLite (WAL)',
+          lHome: '主页', lPlay: '畅玩',
+          aboutBio: '独立开发者与开源爱好者，偏爱 Rust、Swift 与零冗余前端架构。如果你觉得「轻系列」里的某件小工具刚好能替你省下一点时间或减少一点噪音，欢迎在 GitHub 点亮 Star 或提出 Issue。',
+          aboutGh: '访问 GitHub 主页', aboutRepo: '本站仓库',
+          footText: '轻系列 · Easy Series — Built by David (@davidzhanghui) · MIT License'
+        },
+        en: {
+          brandName: 'Easy Series',
+          navProducts: 'Products', navPhilosophy: 'Philosophy', navMatrix: 'Overview', navAbout: 'About',
+          heroKicker: 'DAVIDZHANGHUI · OPEN-SOURCE PORTFOLIO',
+          heroTitle: 'Light in form, solid in craft —<br><em>local-first</em> software you actually own',
+          heroDesc: 'Hi, I am David. Across reading, RSS feeds, email, writing, menu-bar productivity, and classic games, I crafted the 6 open-source apps of the Easy Series. No mandatory accounts, no telemetry—your data stays on your own devices.',
+          heroCtaBrowse: 'Explore All 6 Apps ↓', heroCtaRepo: 'Site Source',
+          dockLabel: 'EASY SERIES DOCK · 6 APPS', dockHint: 'Jump to app',
+          dockLib: 'EasyLib · Reader', dockGame: 'EasyGame · Arcade', dockRss: 'EasyRSS · Feeds',
+          dockMail: 'EasyMail · Client', dockBar: 'EasyBar · Toolbar', dockLark: 'EasyLark · Docs',
+          fact1: 'Independent open-source Easy Series apps', fact2: 'Native Swift / Rust & zero-bloat web apps',
+          fact3: 'Mandatory cloud accounts or trackers', fact4: 'MIT licensed, auditable & self-buildable',
+          prodTitle: 'Six Focused Tools for Everyday Work', prodSub: 'Split cleanly by daily workflow—self-contained, restrained, and shipped with source and builds.',
+          fAll: 'All (6)', fMac: 'macOS (3)', fWeb: 'Web / Desktop (2)', fIos: 'iOS (1)',
+          btnSite: 'Homepage', btnPlay: 'Play Live', btnDemo: 'Live Demo',
+          pLibTitle: 'EasyLib · 轻阅', pLibTag: 'Zero-dependency native iOS reader & AI study workspace',
+          pLibDesc: 'A local-first iOS reader built with zero external Swift dependencies. Combines EPUB/PDF/TXT reading, feed subscriptions, 3-protocol AI study cards (offline KaTeX/Mermaid), voice notes, and chunked Wi-Fi book transfer.',
+          pLibC1: 'Zero External Deps', pLibC2: '3-Protocol AI', pLibC3: 'SHA-256 Backup',
+          pGameTitle: 'EasyGame · 轻游', pGameTag: '31 dependency-free classic mini-games',
+          pGameDesc: '31 classic arcade and puzzle games crafted in vanilla HTML/CSS/JS with zero build steps. Play instantly in any browser or install the offline Tauri v2 desktop builds for macOS, Windows, and Linux.',
+          pGameC1: '31 Offline Games', pGameC2: '3-OS Desktop', pGameC3: 'Light & Dark',
+          pRssTitle: 'EasyRSS · 轻订', pRssTag: 'Pure frontend, local-first editorial RSS reader',
+          pRssDesc: 'All subscriptions, full-text articles, and read states live inside your browser IndexedDB. Features 10 eye-care editorial themes, OPML import/export, and an optional self-hosted fetch proxy.',
+          pRssC1: '10 Eye-Care Themes', pRssC2: 'IndexedDB Offline', pRssC3: 'OPML Portability',
+          pMailTitle: 'EasyMail · 轻邮', pMailTag: 'Native multi-account macOS email client in Rust + GPUI',
+          pMailDesc: 'Fast desktop mail client rendered natively with Rust and GPUI. Emails archive locally into SQLite FTS5 and Maildir with millisecond full-text search, multi-account support, and built-in CLI/MCP automation.',
+          pMailC1: 'FTS5 Search', pMailC2: 'Multi-Account', pMailC3: 'CLI & MCP Ready',
+          pBarTitle: 'EasyBar · 轻吧', pBarTag: 'Select text, get things done — macOS floating toolbar',
+          pBarDesc: 'Pure Swift menu-bar companion. Select text anywhere to trigger instant actions, privacy-masked AI translation, screenshot OCR, and a customizable 12-module Deck productivity bar.',
+          pBarC1: 'Selection Toolbar', pBarC2: 'Privacy-Masked AI', pBarC3: '12-Module Deck',
+          pLarkTitle: 'EasyLark · 轻雀', pLarkTag: 'Write light, let ideas take flight — local block editor',
+          pLarkDesc: 'Native macOS editor rendered directly with Rust, GPUI, and Metal. Combines rich blocks, 60 editable board templates, Excalidraw sketches, a 497-function spreadsheet, and a 100K-row 6-view database in one SQLite file.',
+          pLarkC1: 'Docs + Boards + Sketch', pLarkC2: '497 Functions', pLarkC3: 'Single SQLite File',
+          philTitle: 'Why the Easy Series?', philSub: 'Software keeps getting heavier—rarely to serve you better, mostly to keep you tethered to a cloud. Easy Series walks the other way.',
+          ph1t: 'Local-First', ph1d: 'Your notes, emails, feeds, and books live on your own disk or browser first. No login walls, fully usable offline.',
+          ph2t: 'Native Speed', ph2d: 'Built with native Swift or Rust + GPUI on desktop and lean, dependency-light web standards online.',
+          ph3t: 'Restrained Craft', ph3d: 'No engagement traps or noisy popups—just crisp daily workflows that finish the job and stay out of your way.',
+          ph4t: 'Open & Portable', ph4d: 'MIT-licensed source code backed by open formats like SQLite, Maildir, OPML, and Excalidraw so you are never locked in.',
+          matTitle: 'Tech Stack & Storage Overview',
+          thApp: 'Product', thPlat: 'Platform', thStack: 'Tech Stack', thStore: 'Local Storage', thVer: 'Latest', thLinks: 'Links',
+          tLib: 'EasyLib · 轻阅', tGame: 'EasyGame · 轻游', tRss: 'EasyRSS · 轻订',
+          tMail: 'EasyMail · 轻邮', tBar: 'EasyBar · 轻吧', tLark: 'EasyLark · 轻雀',
+          sLib: 'Local Sandbox + JSON v2', sGame: 'Static Assets / localStorage',
+          sBar: 'Local Application Support', sLark: 'Single SQLite File (WAL)',
+          lHome: 'Site', lPlay: 'Play',
+          aboutBio: 'Indie developer & open-source builder fond of Rust, Swift, and zero-bloat web software. If any tool in the Easy Series saves you a minute or cuts a little digital noise, feel free to star the repo or open an issue on GitHub.',
+          aboutGh: 'GitHub Profile', aboutRepo: 'This Site Repo',
+          footText: 'Easy Series · 轻系列 — Built by David (@davidzhanghui) · MIT License'
+        }
+      };
+
+      const root = document.documentElement;
+      const langToggle = document.getElementById('langToggle');
+      const themeToggle = document.getElementById('themeToggle');
+
+      function applyLang(lang) {
+        const dict = I18N[lang] || I18N.zh;
+        root.lang = lang === 'en' ? 'en' : 'zh-CN';
+        langToggle.textContent = lang === 'en' ? '中文' : 'EN';
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n-html');
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        try { localStorage.setItem('easy-series-lang', lang); } catch (e) {}
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeToggle.textContent = theme === 'dark' ? '☀' : '◐';
+        try { localStorage.setItem('easy-series-theme', theme); } catch (e) {}
+      }
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      let initLang = 'zh';
+      try { initLang = urlLang === 'en' ? 'en' : (localStorage.getItem('easy-series-lang') || 'zh'); } catch (e) {}
+      if (urlLang === 'zh') initLang = 'zh';
+      applyLang(initLang === 'en' ? 'en' : 'zh');
+
+      let initTheme = 'light';
+      try {
+        initTheme = localStorage.getItem('easy-series-theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) {}
+      applyTheme(initTheme === 'dark' ? 'dark' : 'light');
+
+      langToggle.addEventListener('click', function () {
+        applyLang(root.lang === 'en' ? 'zh' : 'en');
+      });
+
+      themeToggle.addEventListener('click', function () {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      // Platform Filter
+      const filterBtns = document.querySelectorAll('.filter-pill');
+      const cards = document.querySelectorAll('.p-card');
+      function setFilter(cat) {
+        filterBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter') === cat);
+        });
+        cards.forEach(function (card) {
+          const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+          card.hidden = !match;
+        });
+      }
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Interactive Hero Dock -> Show all, scroll smoothly, flash card
+      document.querySelectorAll('.dock-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          const slug = item.getAttribute('data-jump');
+          setFilter('all');
+          document.querySelectorAll('.dock-item').forEach(function (d) {
+            d.classList.toggle('active', d === item);
+          });
+          const target = document.getElementById('card-' + slug);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.remove('flash');
+            void target.offsetWidth;
+            target.classList.add('flash');
+            setTimeout(function () { target.classList.remove('flash'); }, 1400);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
