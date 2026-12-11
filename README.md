@@ -17,12 +17,12 @@
 
 | Product | Chinese Name | Platform & Stack | Highlights | Links |
 | :--- | :--- | :--- | :--- | :--- |
-| **EasyLib** | 轻阅 | iOS 17+ · SwiftUI / SwiftData | Zero-dependency native e-book reader (EPUB/PDF/TXT), feed subscriptions & 3-protocol AI companion | [Site](https://davidzhanghui.github.io/easylib/) · [Repo](https://github.com/davidzhanghui/easylib) |
+| **EasyLib** | 轻阅 | iOS 17+ · SwiftUI / SwiftData | Zero-dependency native e-book reader (EPUB/PDF/TXT), feed subscriptions & 3-protocol AI companion | [Site](https://easylib.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easylib) |
 | **EasyBook** | 轻书 | Web · Self-Contained Static HTML | 42 books & 777 question-driven deep teardowns with 12 reading palettes & Mermaid maps | [Site](https://davidzhanghui.github.io/easybook/) · [Read](https://easybook.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easybook) |
 | **EasyGame** | 轻游 | Web & Desktop · Vanilla JS / Tauri v2 (`v0.1.17`) | 31 dependency-free classic mini-games playable offline in browser & desktop | [Site](https://davidzhanghui.github.io/easygame/) · [Play](https://easygame.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easygame) |
-| **EasyMail** | 轻邮 | macOS 12+ · Rust + GPUI (`v1.2.1`) | Local-first multi-account email client with SQLite FTS5 search & CLI/MCP | [Site](https://davidzhanghui.github.io/easymail/) · [Release](https://github.com/davidzhanghui/easymail/releases/latest) · [Repo](https://github.com/davidzhanghui/easymail) |
-| **EasyBar** | 轻吧 | macOS 15+ · Pure Swift (`v3.8.5`) | Selection floating toolbar, privacy-masked AI translation & 12-module Deck | [Site](https://davidzhanghui.github.io/easybar/) · [Release](https://github.com/davidzhanghui/easybar/releases/latest) · [Repo](https://github.com/davidzhanghui/easybar) |
-| **EasyLark** | 轻雀 | macOS 12+ · Rust + GPUI + Metal (`v2.8.1`) | Local-first block document editor with boards, Excalidraw sketches, sheets & databases | [Site](https://davidzhanghui.github.io/easylark/) · [Release](https://github.com/davidzhanghui/easylark/releases/latest) · [Repo](https://github.com/davidzhanghui/easylark) |
+| **EasyMail** | 轻邮 | macOS 12+ · Rust + GPUI (`v1.2.1`) | Local-first multi-account email client with SQLite FTS5 search & CLI/MCP | [Site](https://easymail.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easymail/releases/latest) · [Repo](https://github.com/davidzhanghui/easymail) |
+| **EasyBar** | 轻吧 | macOS 15+ · Pure Swift (`v3.8.5`) | Selection floating toolbar, privacy-masked AI translation & 12-module Deck | [Site](https://easybar.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easybar/releases/latest) · [Repo](https://github.com/davidzhanghui/easybar) |
+| **EasyLark** | 轻雀 | macOS 12+ · Rust + GPUI + Metal (`v2.8.1`) | Local-first block document editor with boards, Excalidraw sketches, sheets & databases | [Site](https://easylark.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easylark/releases/latest) · [Repo](https://github.com/davidzhanghui/easylark) |
 
 ## Structure & Deployment
 

@@ -17,12 +17,12 @@
 
 | 产品 | 英文名 | 平台与技术栈 | 核心定位 | 入口 |
 | :--- | :--- | :--- | :--- | :--- |
-| **轻阅** | EasyLib | iOS 17+ · SwiftUI / SwiftData | 零第三方 Swift 依赖的本地电子书阅读（EPUB/PDF/TXT）与三协议 AI 伴读工作台 | [产品主页](https://davidzhanghui.github.io/easylib/) · [GitHub](https://github.com/davidzhanghui/easylib) |
+| **轻阅** | EasyLib | iOS 17+ · SwiftUI / SwiftData | 零第三方 Swift 依赖的本地电子书阅读（EPUB/PDF/TXT）与三协议 AI 伴读工作台 | [产品主页](https://easylib.zkf15138.workers.dev/) · [GitHub](https://github.com/davidzhanghui/easylib) |
 | **轻书** | EasyBook | Web · 自包含静态 HTML | 42 本经典共 777 篇问题导向深度拆书文库，内置 12 套纸本护眼色与 Mermaid 地图 | [产品主页](https://davidzhanghui.github.io/easybook/) · [在线阅读](https://easybook.zkf15138.workers.dev/) · [GitHub](https://github.com/davidzhanghui/easybook) |
 | **轻游** | EasyGame | Web & 桌面 · Vanilla JS / Tauri v2 (`v0.1.17`) | 31 款零依赖经典小游戏合集，网页打开即玩并支持跨平台离线桌面版 | [产品主页](https://davidzhanghui.github.io/easygame/) · [在线畅玩](https://easygame.zkf15138.workers.dev/) · [GitHub](https://github.com/davidzhanghui/easygame) |
-| **轻邮** | EasyMail | macOS 12+ · Rust + GPUI (`v1.2.1`) | 本地优先多账号桌面邮件客户端，SQLite FTS5 秒搜与 CLI/MCP 归档 | [产品主页](https://davidzhanghui.github.io/easymail/) · [下载发行版](https://github.com/davidzhanghui/easymail/releases/latest) · [GitHub](https://github.com/davidzhanghui/easymail) |
-| **轻吧** | EasyBar | macOS 15+ · Pure Swift (`v3.8.5`) | 原生划词悬浮工具条、隐私脱敏 AI 翻译与 12 合一效率工作台 Deck | [产品主页](https://davidzhanghui.github.io/easybar/) · [下载发行版](https://github.com/davidzhanghui/easybar/releases/latest) · [GitHub](https://github.com/davidzhanghui/easybar) |
-| **轻雀** | EasyLark | macOS 12+ · Rust + GPUI + Metal (`v2.8.1`) | 纯本地块级文档编辑器，融合画板、Excalidraw 草图、电子表格与多维表 | [产品主页](https://davidzhanghui.github.io/easylark/) · [下载发行版](https://github.com/davidzhanghui/easylark/releases/latest) · [GitHub](https://github.com/davidzhanghui/easylark) |
+| **轻邮** | EasyMail | macOS 12+ · Rust + GPUI (`v1.2.1`) | 本地优先多账号桌面邮件客户端，SQLite FTS5 秒搜与 CLI/MCP 归档 | [产品主页](https://easymail.zkf15138.workers.dev/) · [下载发行版](https://github.com/davidzhanghui/easymail/releases/latest) · [GitHub](https://github.com/davidzhanghui/easymail) |
+| **轻吧** | EasyBar | macOS 15+ · Pure Swift (`v3.8.5`) | 原生划词悬浮工具条、隐私脱敏 AI 翻译与 12 合一效率工作台 Deck | [产品主页](https://easybar.zkf15138.workers.dev/) · [下载发行版](https://github.com/davidzhanghui/easybar/releases/latest) · [GitHub](https://github.com/davidzhanghui/easybar) |
+| **轻雀** | EasyLark | macOS 12+ · Rust + GPUI + Metal (`v2.8.1`) | 纯本地块级文档编辑器，融合画板、Excalidraw 草图、电子表格与多维表 | [产品主页](https://easylark.zkf15138.workers.dev/) · [下载发行版](https://github.com/davidzhanghui/easylark/releases/latest) · [GitHub](https://github.com/davidzhanghui/easylark) |
 
 ## 目录结构与部署
 
