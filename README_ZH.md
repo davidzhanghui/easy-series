@@ -11,13 +11,14 @@
 
 ---
 
-**轻系列（Easy Series）** 是作者 David 面向 macOS、iOS 与 Web 打造的 6 款本地优先开源软件统一门户。每一款产品都坚持数据留在本机、无强制账号与云端追踪、克制打磨的界面与原生响应速度。
+**轻系列（Easy Series）** 是作者 David 面向 macOS、iOS 与 Web 打造的 7 款本地优先开源软件统一门户。每一款产品都坚持数据留在本机、无强制账号与云端追踪、克制打磨的界面与原生响应速度。
 
 ## 轻系列矩阵
 
 | 产品 | 英文名 | 平台与技术栈 | 核心定位 | 入口 |
 | :--- | :--- | :--- | :--- | :--- |
 | **轻阅** | EasyLib | iOS 17+ · SwiftUI / SwiftData | 零第三方 Swift 依赖的本地电子书阅读（EPUB/PDF/TXT）与三协议 AI 伴读工作台 | [产品主页](https://davidzhanghui.github.io/easylib/) · [GitHub](https://github.com/davidzhanghui/easylib) |
+| **轻书** | EasyBook | Web · 自包含静态 HTML | 42 本经典共 777 篇问题导向深度拆书文库，内置 12 套纸本护眼色与 Mermaid 地图 | [产品主页](https://davidzhanghui.github.io/easybook/) · [在线阅读](https://book-teardown.vercel.app/) · [GitHub](https://github.com/davidzhanghui/easybook) |
 | **轻游** | EasyGame | Web & 桌面 · Vanilla JS / Tauri v2 (`v0.1.17`) | 31 款零依赖经典小游戏合集，网页打开即玩并支持跨平台离线桌面版 | [产品主页](https://davidzhanghui.github.io/easygame/) · [在线畅玩](https://awesome-mini-game.vercel.app/) · [GitHub](https://github.com/davidzhanghui/easygame) |
 | **轻订** | EasyRSS | Web / PWA · React / TypeScript / IndexedDB (`v1.0.1`) | 纯前端本地优先信笺风 RSS 阅读器，内置 10 套护眼主题与可选自建代理 | [产品主页](https://davidzhanghui.github.io/easyrss/) · [在线 Demo](https://easy-rss.zkf15138.workers.dev) · [GitHub](https://github.com/davidzhanghui/easyrss) |
 | **轻邮** | EasyMail | macOS 12+ · Rust + GPUI (`v1.2.1`) | 本地优先多账号桌面邮件客户端，SQLite FTS5 秒搜与 CLI/MCP 归档 | [产品主页](https://davidzhanghui.github.io/easymail/) · [下载发行版](https://github.com/davidzhanghui/easymail/releases/latest) · [GitHub](https://github.com/davidzhanghui/easymail) |

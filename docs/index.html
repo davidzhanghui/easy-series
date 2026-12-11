@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>轻系列 · Easy Series — David 的本地优先开源软件作品集</title>
-  <meta name="description" content="轻系列（Easy Series）是独立开发者 David（@davidzhanghui）打造的 6 款本地优先开源软件作品集：轻阅 EasyLib、轻游 EasyGame、轻订 EasyRSS、轻邮 EasyMail、轻吧 EasyBar、轻雀 EasyLark。" />
+  <meta name="description" content="轻系列（Easy Series）是独立开发者 David（@davidzhanghui）打造的 7 款本地优先开源软件作品集：轻阅 EasyLib、轻书 EasyBook、轻游 EasyGame、轻订 EasyRSS、轻邮 EasyMail、轻吧 EasyBar、轻雀 EasyLark。" />
   <meta property="og:title" content="轻系列 · Easy Series — Local-First Open-Source Software Suite" />
-  <meta property="og:description" content="轻于形，重于器。覆盖 macOS、iOS 与 Web 的 6 款克制、本地优先、原生性能开源软件。" />
+  <meta property="og:description" content="轻于形，重于器。覆盖 macOS、iOS 与 Web 的 7 款克制、本地优先、原生性能开源软件。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://davidzhanghui.github.io/easy-series/assets/previews/easylark.webp" />
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
@@ -252,7 +252,7 @@
     }
     .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-    /* Interactive 6-App Dock */
+    /* Interactive 7-App Dock */
     .dock-panel {
       background: var(--card);
       border: 1px solid var(--line);
@@ -273,7 +273,7 @@
     }
     .dock-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 10px;
     }
     .dock-item {
@@ -756,17 +756,17 @@
           <div>
             <h1 data-i18n-html="heroTitle">轻于形，重于器 ——<br>把<em>控制权</em>留给你的本地优先软件</h1>
             <p class="hero-desc" data-i18n="heroDesc">
-              你好，我是 David。过去一段时间，我围绕阅读、订阅、邮件、写作、桌面效率与休闲游戏，陆续打磨了 6 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。
+              你好，我是 David。过去一段时间，我围绕阅读、拆书、订阅、邮件、写作、桌面效率与休闲游戏，陆续打磨了 7 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。
             </p>
             <div class="hero-ctas">
-              <a class="btn-primary" href="#products" data-i18n="heroCtaBrowse">探索全部 6 款作品 ↓</a>
+              <a class="btn-primary" href="#products" data-i18n="heroCtaBrowse">探索全部 7 款作品 ↓</a>
               <a class="btn-secondary" href="https://github.com/davidzhanghui/easy-series" target="_blank" rel="noopener" data-i18n="heroCtaRepo">查看本站源码</a>
             </div>
           </div>
 
           <div class="dock-panel" aria-label="Quick app switcher">
             <div class="dock-head">
-              <span data-i18n="dockLabel">EASY SERIES DOCK · 6 APPS</span>
+              <span data-i18n="dockLabel">EASY SERIES DOCK · 7 APPS</span>
               <span data-i18n="dockHint">点击定位作品</span>
             </div>
             <div class="dock-grid">
@@ -774,6 +774,11 @@
                 <img src="assets/icons/easylib.svg" alt="EasyLib" />
                 <strong data-i18n="dockLib">轻阅 EasyLib</strong>
                 <span>iOS</span>
+              </button>
+              <button class="dock-item" type="button" data-jump="easybook">
+                <img src="assets/icons/easybook.svg" alt="EasyBook" />
+                <strong data-i18n="dockBook">轻书 EasyBook</strong>
+                <span>Web</span>
               </button>
               <button class="dock-item" type="button" data-jump="easygame">
                 <img src="assets/icons/easygame.svg" alt="EasyGame" />
@@ -806,7 +811,7 @@
 
         <div class="facts">
           <div class="fact">
-            <b>6</b>
+            <b>7</b>
             <span data-i18n="fact1">已开源的轻系列独立应用</span>
           </div>
           <div class="fact">
@@ -830,13 +835,13 @@
         <div class="sec-head">
           <div>
             <div class="sec-kicker">PRODUCTS · 轻系列产品矩阵</div>
-            <h2 data-i18n="prodTitle">六件趁手的数字工具</h2>
+            <h2 data-i18n="prodTitle">七件趁手的数字工具</h2>
             <p class="sec-sub" data-i18n="prodSub">按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。</p>
           </div>
           <div class="filters" role="group" aria-label="Platform filter">
-            <button class="filter-pill active" type="button" data-filter="all" data-i18n="fAll">全部 (6)</button>
+            <button class="filter-pill active" type="button" data-filter="all" data-i18n="fAll">全部 (7)</button>
             <button class="filter-pill" type="button" data-filter="macos" data-i18n="fMac">macOS (3)</button>
-            <button class="filter-pill" type="button" data-filter="web" data-i18n="fWeb">Web / 桌面 (2)</button>
+            <button class="filter-pill" type="button" data-filter="web" data-i18n="fWeb">Web / 桌面 (3)</button>
             <button class="filter-pill" type="button" data-filter="ios" data-i18n="fIos">iOS (1)</button>
           </div>
         </div>
@@ -875,7 +880,41 @@
             </div>
           </article>
 
-          <!-- 2. EasyGame -->
+          <!-- 2. EasyBook -->
+          <article class="p-card" id="card-easybook" data-cat="web">
+            <div class="p-cover">
+              <img src="assets/previews/easybook.webp" alt="EasyBook 轻书 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">Web · Static</span>
+                <span class="badge ver">42 Books</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easybook.svg" alt="EasyBook icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pBookTitle">轻书 · EasyBook</h3>
+                  <p class="p-tag" data-i18n="pBookTag">42 本经典 · 777 篇问题导向深度拆书文库</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pBookDesc">一本书一个系列，每篇只回答一个核心问题。非虚构明确分层事实、观点与争议，文学作品细读人物与写法；全站 862 个零构建自包含 HTML 并内置 12 套纸本护眼主题。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pBookC1">42 本 · 777 篇</span>
+                <span class="chip" data-i18n="pBookC2">12 套护眼主题</span>
+                <span class="chip" data-i18n="pBookC3">Mermaid 知识地图</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">HTML · Python · Mermaid</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://davidzhanghui.github.io/easybook/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://book-teardown.vercel.app/" target="_blank" rel="noopener" data-i18n="btnRead">在线阅读</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. EasyGame -->
           <article class="p-card" id="card-easygame" data-cat="web">
             <div class="p-cover">
               <img src="assets/previews/easygame.webp" alt="EasyGame 轻游 Preview" loading="lazy" />
@@ -1115,6 +1154,14 @@
                 <td class="t-links"><a href="https://davidzhanghui.github.io/easylib/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easylib" target="_blank" rel="noopener">GitHub</a></td>
               </tr>
               <tr>
+                <td><div class="t-app"><img src="assets/icons/easybook.svg" alt="" /><span data-i18n="tBook">轻书 EasyBook</span></div></td>
+                <td>Web · Static</td>
+                <td><code>HTML · Python · Mermaid</code></td>
+                <td data-i18n="sBook">纯静态 + localStorage 主题</td>
+                <td><code>42 Books</code></td>
+                <td class="t-links"><a href="https://davidzhanghui.github.io/easybook/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://book-teardown.vercel.app/" target="_blank" rel="noopener" data-i18n="lRead">阅读</a><a href="https://github.com/davidzhanghui/easybook" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
+              <tr>
                 <td><div class="t-app"><img src="assets/icons/easygame.svg" alt="" /><span data-i18n="tGame">轻游 EasyGame</span></div></td>
                 <td>Web · macOS · Win · Linux</td>
                 <td><code>Vanilla JS · Tauri v2</code></td>
@@ -1186,6 +1233,7 @@
       </div>
       <div class="foot-links">
         <a href="https://davidzhanghui.github.io/easylib/" target="_blank" rel="noopener">轻阅 EasyLib</a>
+        <a href="https://davidzhanghui.github.io/easybook/" target="_blank" rel="noopener">轻书 EasyBook</a>
         <a href="https://davidzhanghui.github.io/easygame/" target="_blank" rel="noopener">轻游 EasyGame</a>
         <a href="https://davidzhanghui.github.io/easyrss/" target="_blank" rel="noopener">轻订 EasyRSS</a>
         <a href="https://davidzhanghui.github.io/easymail/" target="_blank" rel="noopener">轻邮 EasyMail</a>
@@ -1203,19 +1251,22 @@
           navProducts: '产品矩阵', navPhilosophy: '设计哲学', navMatrix: '产品总览', navAbout: '关于作者',
           heroKicker: 'DAVIDZHANGHUI · 个人开源软件作品集',
           heroTitle: '轻于形，重于器 ——<br>把<em>控制权</em>留给你的本地优先软件',
-          heroDesc: '你好，我是 David。过去一段时间，我围绕阅读、订阅、邮件、写作、桌面效率与休闲游戏，陆续打磨了 6 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。',
-          heroCtaBrowse: '探索全部 6 款作品 ↓', heroCtaRepo: '查看本站源码',
-          dockLabel: 'EASY SERIES DOCK · 6 APPS', dockHint: '点击定位作品',
-          dockLib: '轻阅 EasyLib', dockGame: '轻游 EasyGame', dockRss: '轻订 EasyRSS',
+          heroDesc: '你好，我是 David。过去一段时间，我围绕阅读、拆书、订阅、邮件、写作、桌面效率与休闲游戏，陆续打磨了 7 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。',
+          heroCtaBrowse: '探索全部 7 款作品 ↓', heroCtaRepo: '查看本站源码',
+          dockLabel: 'EASY SERIES DOCK · 7 APPS', dockHint: '点击定位作品',
+          dockLib: '轻阅 EasyLib', dockBook: '轻书 EasyBook', dockGame: '轻游 EasyGame', dockRss: '轻订 EasyRSS',
           dockMail: '轻邮 EasyMail', dockBar: '轻吧 EasyBar', dockLark: '轻雀 EasyLark',
           fact1: '已开源的轻系列独立应用', fact2: '原生 Swift / Rust 与纯前端覆盖全平台',
           fact3: '云端账号绑定与行为追踪', fact4: '全部开源，可审计、可自编译',
-          prodTitle: '六件趁手的数字工具', prodSub: '按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。',
-          fAll: '全部 (6)', fMac: 'macOS (3)', fWeb: 'Web / 桌面 (2)', fIos: 'iOS (1)',
-          btnSite: '产品主页', btnPlay: '在线畅玩', btnDemo: '在线 Demo',
+          prodTitle: '七件趁手的数字工具', prodSub: '按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。',
+          fAll: '全部 (7)', fMac: 'macOS (3)', fWeb: 'Web / 桌面 (3)', fIos: 'iOS (1)',
+          btnSite: '产品主页', btnPlay: '在线畅玩', btnDemo: '在线 Demo', btnRead: '在线阅读',
           pLibTitle: '轻阅 · EasyLib', pLibTag: '原生 iOS 本地阅读与 AI 伴读工作台',
           pLibDesc: '零第三方 Swift 依赖的本地优先阅读器。集 EPUB/PDF/TXT 沉浸阅读、在线文库订阅、三协议多模态 AI 伴读（离线 KaTeX/Mermaid）、语音速记与 Wi-Fi 分块传书于一体。',
           pLibC1: '零第三方依赖', pLibC2: '三协议 AI 伴读', pLibC3: 'SHA-256 备份',
+          pBookTitle: '轻书 · EasyBook', pBookTag: '42 本经典 · 777 篇问题导向深度拆书文库',
+          pBookDesc: '一本书一个系列，每篇只回答一个核心问题。非虚构明确分层事实、观点与争议，文学作品细读人物与写法；全站 862 个零构建自包含 HTML 并内置 12 套纸本护眼主题。',
+          pBookC1: '42 本 · 777 篇', pBookC2: '12 套护眼主题', pBookC3: 'Mermaid 知识地图',
           pGameTitle: '轻游 · EasyGame', pGameTag: '31 款零依赖经典小游戏合集',
           pGameDesc: '纯原生 HTML/CSS/JS 编写的经典街机与益智合集，零打包构建步骤，浏览器即开即玩；同时提供基于 Tauri v2 的 macOS / Windows / Linux 离线桌面端。',
           pGameC1: '31 款离线游戏', pGameC2: '三端桌面包', pGameC3: '明暗双主题',
@@ -1238,11 +1289,11 @@
           ph4t: '开源透明', ph4d: '全部代码采用 MIT 协议公开，关键数据格式选用 SQLite、Maildir、OPML 或 Excalidraw 等开放标准，随时可迁移。',
           matTitle: '技术栈与存储一览',
           thApp: '产品', thPlat: '平台', thStack: '技术栈', thStore: '本地存储', thVer: '最新版本', thLinks: '直达',
-          tLib: '轻阅 EasyLib', tGame: '轻游 EasyGame', tRss: '轻订 EasyRSS',
+          tLib: '轻阅 EasyLib', tBook: '轻书 EasyBook', tGame: '轻游 EasyGame', tRss: '轻订 EasyRSS',
           tMail: '轻邮 EasyMail', tBar: '轻吧 EasyBar', tLark: '轻雀 EasyLark',
-          sLib: '本机沙盒 + JSON v2', sGame: '纯静态 / localStorage',
+          sLib: '本机沙盒 + JSON v2', sBook: '纯静态 + localStorage 主题', sGame: '纯静态 / localStorage',
           sBar: '本机 Application Support', sLark: '单文件 SQLite (WAL)',
-          lHome: '主页', lPlay: '畅玩',
+          lHome: '主页', lPlay: '畅玩', lRead: '阅读',
           aboutBio: '独立开发者与开源爱好者，偏爱 Rust、Swift 与零冗余前端架构。如果你觉得「轻系列」里的某件小工具刚好能替你省下一点时间或减少一点噪音，欢迎在 GitHub 点亮 Star 或提出 Issue。',
           aboutGh: '访问 GitHub 主页', aboutRepo: '本站仓库',
           footText: '轻系列 · Easy Series — Built by David (@davidzhanghui) · MIT License'
@@ -1252,19 +1303,22 @@
           navProducts: 'Products', navPhilosophy: 'Philosophy', navMatrix: 'Overview', navAbout: 'About',
           heroKicker: 'DAVIDZHANGHUI · OPEN-SOURCE PORTFOLIO',
           heroTitle: 'Light in form, solid in craft —<br><em>local-first</em> software you actually own',
-          heroDesc: 'Hi, I am David. Across reading, RSS feeds, email, writing, menu-bar productivity, and classic games, I crafted the 6 open-source apps of the Easy Series. No mandatory accounts, no telemetry—your data stays on your own devices.',
-          heroCtaBrowse: 'Explore All 6 Apps ↓', heroCtaRepo: 'Site Source',
-          dockLabel: 'EASY SERIES DOCK · 6 APPS', dockHint: 'Jump to app',
-          dockLib: 'EasyLib · Reader', dockGame: 'EasyGame · Arcade', dockRss: 'EasyRSS · Feeds',
+          heroDesc: 'Hi, I am David. Across reading, book teardowns, RSS feeds, email, writing, menu-bar productivity, and classic games, I crafted the 7 open-source apps of the Easy Series. No mandatory accounts, no telemetry—your data stays on your own devices.',
+          heroCtaBrowse: 'Explore All 7 Apps ↓', heroCtaRepo: 'Site Source',
+          dockLabel: 'EASY SERIES DOCK · 7 APPS', dockHint: 'Jump to app',
+          dockLib: 'EasyLib · Reader', dockBook: 'EasyBook · Teardowns', dockGame: 'EasyGame · Arcade', dockRss: 'EasyRSS · Feeds',
           dockMail: 'EasyMail · Client', dockBar: 'EasyBar · Toolbar', dockLark: 'EasyLark · Docs',
           fact1: 'Independent open-source Easy Series apps', fact2: 'Native Swift / Rust & zero-bloat web apps',
           fact3: 'Mandatory cloud accounts or trackers', fact4: 'MIT licensed, auditable & self-buildable',
-          prodTitle: 'Six Focused Tools for Everyday Work', prodSub: 'Split cleanly by daily workflow—self-contained, restrained, and shipped with source and builds.',
-          fAll: 'All (6)', fMac: 'macOS (3)', fWeb: 'Web / Desktop (2)', fIos: 'iOS (1)',
-          btnSite: 'Homepage', btnPlay: 'Play Live', btnDemo: 'Live Demo',
+          prodTitle: 'Seven Focused Tools for Everyday Work', prodSub: 'Split cleanly by daily workflow—self-contained, restrained, and shipped with source and builds.',
+          fAll: 'All (7)', fMac: 'macOS (3)', fWeb: 'Web / Desktop (3)', fIos: 'iOS (1)',
+          btnSite: 'Homepage', btnPlay: 'Play Live', btnDemo: 'Live Demo', btnRead: 'Read Online',
           pLibTitle: 'EasyLib · 轻阅', pLibTag: 'Zero-dependency native iOS reader & AI study workspace',
           pLibDesc: 'A local-first iOS reader built with zero external Swift dependencies. Combines EPUB/PDF/TXT reading, feed subscriptions, 3-protocol AI study cards (offline KaTeX/Mermaid), voice notes, and chunked Wi-Fi book transfer.',
           pLibC1: 'Zero External Deps', pLibC2: '3-Protocol AI', pLibC3: 'SHA-256 Backup',
+          pBookTitle: 'EasyBook · 轻书', pBookTag: '42 classics · 777 question-driven deep book teardowns',
+          pBookDesc: 'One series per book, one core question per essay—separating facts, author claims, and debates. Ships 862 zero-build static HTML pages with 12 paper eye-care themes and Mermaid knowledge maps.',
+          pBookC1: '42 Books · 777 Essays', pBookC2: '12 Paper Themes', pBookC3: 'Mermaid Maps',
           pGameTitle: 'EasyGame · 轻游', pGameTag: '31 dependency-free classic mini-games',
           pGameDesc: '31 classic arcade and puzzle games crafted in vanilla HTML/CSS/JS with zero build steps. Play instantly in any browser or install the offline Tauri v2 desktop builds for macOS, Windows, and Linux.',
           pGameC1: '31 Offline Games', pGameC2: '3-OS Desktop', pGameC3: 'Light & Dark',
@@ -1287,11 +1341,11 @@
           ph4t: 'Open & Portable', ph4d: 'MIT-licensed source code backed by open formats like SQLite, Maildir, OPML, and Excalidraw so you are never locked in.',
           matTitle: 'Tech Stack & Storage Overview',
           thApp: 'Product', thPlat: 'Platform', thStack: 'Tech Stack', thStore: 'Local Storage', thVer: 'Latest', thLinks: 'Links',
-          tLib: 'EasyLib · 轻阅', tGame: 'EasyGame · 轻游', tRss: 'EasyRSS · 轻订',
+          tLib: 'EasyLib · 轻阅', tBook: 'EasyBook · 轻书', tGame: 'EasyGame · 轻游', tRss: 'EasyRSS · 轻订',
           tMail: 'EasyMail · 轻邮', tBar: 'EasyBar · 轻吧', tLark: 'EasyLark · 轻雀',
-          sLib: 'Local Sandbox + JSON v2', sGame: 'Static Assets / localStorage',
+          sLib: 'Local Sandbox + JSON v2', sBook: 'Static HTML + localStorage Theme', sGame: 'Static Assets / localStorage',
           sBar: 'Local Application Support', sLark: 'Single SQLite File (WAL)',
-          lHome: 'Site', lPlay: 'Play',
+          lHome: 'Site', lPlay: 'Play', lRead: 'Read',
           aboutBio: 'Indie developer & open-source builder fond of Rust, Swift, and zero-bloat web software. If any tool in the Easy Series saves you a minute or cuts a little digital noise, feel free to star the repo or open an issue on GitHub.',
           aboutGh: 'GitHub Profile', aboutRepo: 'This Site Repo',
           footText: 'Easy Series · 轻系列 — Built by David (@davidzhanghui) · MIT License'
