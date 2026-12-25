@@ -11,7 +11,7 @@ async function refresh(request, env) {
 
   // Never accept an upload or a caller-supplied URL. Only publish main at the expected digest.
   const upstream = await fetch(source + '?sync=' + crypto.randomUUID(), {
-    redirect: 'error', signal: AbortSignal.timeout(15000)
+    redirect: 'manual', signal: AbortSignal.timeout(15000)
   });
   if (!upstream.ok) return new Response(null, { status: 502 });
   const data = await upstream.arrayBuffer();
@@ -30,7 +30,7 @@ export default {
       try {
         const html = await env.HOME.get('index.html', 'arrayBuffer');
         if (html) return new Response(request.method === 'HEAD' ? null : html, {
-          headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }
+          headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Easy-Series-Source': 'kv' }
         });
       } catch (error) {
         console.error('Catalog unavailable, serving bundled homepage', error.message);
