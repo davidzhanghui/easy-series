@@ -44,7 +44,7 @@ MIT © [davidzhanghui](https://github.com/davidzhanghui)
 
 [GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) runs daily at 01:17 UTC. It validates four stable releases, the game count at the EasyGame release tag, and the EasyBook catalog totals. EasyLib, descriptions and artwork remain manual.
 
-The bot commits changes to both READMEs and the homepage directly to main. It refreshes stale sites and verifies both homepages against the checked-out file. A manual run on main forces both refreshes. Failed deployments are retried on the next run.
+The bot opens or reuses a PR from `automation/catalog-sync` for both READMEs and the homepage. A read-only job regenerates the expected Git tree from the original main commit. Only a matching bot PR with unchanged head and base can be squash-merged. The workflow deletes the merged branch and keeps failed PRs for inspection. If the pending branch differs from the expected update, resolve it before retrying. After merging or when the catalog is current, the workflow verifies both sites against main and refreshes stale pages. A manual run forces both refreshes.
 
 The Worker fetches only the homepage from main, verifies SHA-256 and stores it in HOME KV with a bundled fallback. Configure the same `EASY_SERIES_REFRESH_KEY` secret on the Worker and in Actions. For changes to other assets or Worker code, run `npx wrangler deploy` and dispatch the workflow.
 

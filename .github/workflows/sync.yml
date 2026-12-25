@@ -9,14 +9,74 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 jobs:
-  sync:
+  propose:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      base: ${{ steps.pr.outputs.base }}
+      head: ${{ steps.pr.outputs.head }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/catalog-pr.sh propose
+
+  validate:
+    needs: propose
+    if: needs.propose.outputs.number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.propose.outputs.base }}
+      - name: Reproduce the proposed tree from trusted main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.propose.outputs.base }}
+          HEAD_SHA: ${{ needs.propose.outputs.head }}
+        run: bash scripts/catalog-pr.sh validate
+
+  merge:
+    needs: [propose, validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.propose.outputs.base }}
+      - name: Squash only the validated bot PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.propose.outputs.base }}
+          HEAD_SHA: ${{ needs.propose.outputs.head }}
+          PR: ${{ needs.propose.outputs.number }}
+        run: bash scripts/catalog-pr.sh merge
+
+  publish:
+    needs: [propose, merge]
+    if: >-
+      !cancelled() && needs.propose.result == 'success' &&
+      (needs.merge.result == 'success' || needs.propose.outputs.number == '')
+    runs-on: ubuntu-latest
     timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
     env:
       PAGES: https://davidzhanghui.github.io/easy-series/
       WORKER: https://easy-series.zkf15138.workers.dev
@@ -24,23 +84,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Validate sources and publish catalog changes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          node scripts/sync.mjs --write
-          git diff --check
-          git add -- README.md README_ZH.md docs/index.html
-          if git diff --cached --quiet; then
-            echo 'Catalog already current.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
-            git commit -m "chore: sync Easy Series releases and catalog totals"
-            git push origin HEAD:main
-          fi
-          echo "REV=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          persist-credentials: false
+      - run: echo "REV=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Rebuild GitHub Pages when stale
         id: pages
         env:

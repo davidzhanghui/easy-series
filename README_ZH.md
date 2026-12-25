@@ -44,7 +44,7 @@ MIT © [davidzhanghui](https://github.com/davidzhanghui)
 
 [GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) 每天北京时间 09:17 运行。脚本读取轻游、轻邮、轻吧、轻雀的最新正式发行版，从轻游发行标签提取游戏数，并核对轻书默认分支目录中的书目和篇数。来源异常或匹配数量不符时停止写入。轻阅、产品介绍与插图由人工维护。
 
-有变化时，机器人只提交双语 README 和 `docs/index.html` 到 main。随后逐站比对首页，按需触发 Pages 构建和 Cloudflare 首页刷新，再校验线上文件。发布失败后，下一次运行会重试未同步的站点。手动在 main 运行可强制刷新两个站点。
+有变化时，机器人将双语 README 和 `docs/index.html` 的更新推到 `automation/catalog-sync`，创建或复用 PR。独立只读任务从原始 main 再次拉取数据并生成文件，核对整棵 Git 文件树。仅在校验通过、分支未变且 PR 属于本仓库机器人时，工作流才会自动 Squash 合并并删除临时分支。校验失败会保留 PR，若已有分支内容与预期不同，请检查该 PR 后再重试。合并后或目录已是最新时，工作流从 main 核对两个站点，按需刷新。手动运行可强制刷新。
 
 Cloudflare Worker 从 main 拉取首页，校验 SHA-256 后写入 HOME KV。KV 不可用时使用随 Worker 部署的静态首页。GitHub Actions 与 Worker 的同名密钥 `EASY_SERIES_REFRESH_KEY` 仅用于授权刷新。修改图片或 Worker 代码后，另行执行 `npx wrangler deploy` 并手动运行同步。
 
