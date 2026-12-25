@@ -18,11 +18,11 @@
 | Product | Chinese Name | Platform & Stack | Highlights | Links |
 | :--- | :--- | :--- | :--- | :--- |
 | **EasyLib** | 轻阅 | iOS / iPadOS 17+ · SwiftUI / SwiftData | Zero-dependency warm editorial reader, AIHOT/RSS-to-EPUB, 4-protocol AI (incl. Gemini) & offline metaphysics | [Site](https://easylib.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easylib) |
-| **EasyBook** | 轻书 | Web · Self-Contained Static HTML | 42 books & 777 question-driven deep teardowns with 12 reading palettes & Mermaid maps | [Site](https://easybook.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easybook) |
+| **EasyBook** | 轻书 | Web · Self-Contained Static HTML | 44 books & 238 question-driven deep teardowns with 12 reading palettes & Mermaid maps | [Site](https://easybook.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easybook) |
 | **EasyGame** | 轻游 | Web & Desktop · Vanilla JS / Tauri v2 (`v0.1.17`) | 31 dependency-free classic mini-games playable offline in browser & desktop | [Site](https://easygame.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easygame/releases/latest) · [Repo](https://github.com/davidzhanghui/easygame) |
 | **EasyMail** | 轻邮 | macOS 12+ · Rust + GPUI (`v1.2.1`) | Local-first multi-account email client with SQLite FTS5 search & CLI/MCP | [Site](https://easymail.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easymail/releases/latest) · [Repo](https://github.com/davidzhanghui/easymail) |
-| **EasyBar** | 轻吧 | macOS 15+ · Pure Swift (`v3.9.7`) | Violet selection toolbar, privacy-masked AI, editable snap stickers, NVMe SMART & 12-module Deck | [Site](https://easybar.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easybar/releases/latest) · [Repo](https://github.com/davidzhanghui/easybar) |
-| **EasyLark** | 轻雀 | macOS 12+ · Rust + GPUI + Metal (`v2.8.5`) | Local-first block document editor with boards, Excalidraw sketches, sheets & databases | [Site](https://easylark.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easylark/releases/latest) · [Repo](https://github.com/davidzhanghui/easylark) |
+| **EasyBar** | 轻吧 | macOS 15+ · Pure Swift (`v3.9.9`) | Violet selection toolbar, privacy-masked AI, editable snap stickers, NVMe SMART & 12-module Deck | [Site](https://easybar.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easybar/releases/latest) · [Repo](https://github.com/davidzhanghui/easybar) |
+| **EasyLark** | 轻雀 | macOS 12+ · Rust + GPUI + Metal (`v2.8.7`) | Local-first block document editor with boards, Excalidraw sketches, sheets & databases | [Site](https://easylark.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easylark/releases/latest) · [Repo](https://github.com/davidzhanghui/easylark) |
 
 ## Structure & Deployment
 
@@ -39,3 +39,9 @@ npx wrangler deploy
 ## License
 
 MIT © [davidzhanghui](https://github.com/davidzhanghui)
+
+## Catalog sync
+
+[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) checks daily at 01:17 UTC or on demand. Changes are available as an `easy-series-update` patch for 14 days. The workflow has read-only repository access and does not publish changes.
+
+With Node.js 22+ and an authenticated GitHub CLI, run `node scripts/sync.mjs --check` to detect drift or `node scripts/sync.mjs --write` to update both READMEs and the homepage. Review the diff before publishing. The script checks four stable releases, the game count at the EasyGame release tag, and the EasyBook catalog totals. EasyLib, descriptions and artwork remain manual.

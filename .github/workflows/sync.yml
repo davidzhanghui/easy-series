@@ -1,0 +1,37 @@
+name: Sync Easy Series
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate and validate updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/sync.mjs --write
+          git diff --check
+          git diff -- README.md README_ZH.md docs/index.html > easy-series.patch
+          if [ -s easy-series.patch ]; then
+            echo 'Updates available. Download the patch or run node scripts/sync.mjs --write.' >> "$GITHUB_STEP_SUMMARY"
+            git diff --stat >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Already up to date.' >> "$GITHUB_STEP_SUMMARY"
+            rm easy-series.patch
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: easy-series-update
+          path: easy-series.patch
+          if-no-files-found: ignore
+          retention-days: 14

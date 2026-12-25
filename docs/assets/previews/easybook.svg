@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="轻书 EasyBook · 一本书，一个系列">
+  <defs>
+    <linearGradient id="paper"><stop stop-color="#fffdf4"/><stop offset=".83" stop-color="#faf1dd"/><stop offset="1" stop-color="#d6c4a6"/></linearGradient>
+    <g id="page">
+      <path d="M0 0 Q-95 -56 -232 -32V326 Q-92 300 0 349Z" fill="url(#paper)"/>
+      <path d="M-230 316Q-95 292 0 349M-230 307Q-91 281 0 349" stroke="#cbbca5" fill="none" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="#201d19"/>
+  <circle cx="1010" cy="324" r="270" fill="#d57450"/>
+  <g transform="translate(916 198) rotate(9)">
+    <path d="M-249 -27Q-130 -71 0 0Q123 -67 249 -27V354Q124 324 0 379Q-112 328 -249 354Z" fill="#883e2a" stroke="#f09268" stroke-width="6"/>
+    <use href="#page"/><use href="#page" transform="scale(-1 1)"/>
+    <circle cx="-116" cy="115" r="68" fill="#e2845b"/>
+    <path d="M-211 186L-151 110L-122 154L-80 84L-28 191Q-120 162 -211 186" fill="#343b36"/>
+    <g fill="none" stroke="#968776" stroke-width="6">
+      <path d="M-202 222Q-115 211 -51 233 M-202 243Q-115 232 -51 254 M-202 264Q-154 257 -115 263"/>
+      <path id="lines" d="M36 78Q114 45 200 57M36 100Q114 67 200 79M36 122Q114 89 200 101M36 144Q86 124 128 122"/>
+      <use href="#lines" y="110"/>
+    </g>
+    <path d="M149 -38L179 -37V95L164 79L149 95Z" fill="#a64428"/>
+  </g>
+  <g transform="translate(78 221)" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+    <text fill="#f2a37c" font-size="36" letter-spacing="6">EASYBOOK</text>
+    <text y="168" font-size="146" font-weight="bold" fill="#fff9ed" font-family="Songti SC,STSong,serif">轻书</text>
+    <path d="M4 222H505" stroke="#8e7965" stroke-width="2"/>
+    <text y="292" font-size="40" fill="#fff9ed">一本书，一个系列</text>
+    <text y="352" font-size="32" fill="#dbc9b6">每篇读懂一个核心问题</text>
+  </g>
+</svg>
