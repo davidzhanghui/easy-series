@@ -42,6 +42,10 @@ MIT © [davidzhanghui](https://github.com/davidzhanghui)
 
 ## Catalog sync
 
-[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) checks daily at 01:17 UTC or on demand. Changes are available as an `easy-series-update` patch for 14 days. The workflow has read-only repository access and does not publish changes.
+[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) runs daily at 01:17 UTC. It validates four stable releases, the game count at the EasyGame release tag, and the EasyBook catalog totals. EasyLib, descriptions and artwork remain manual.
 
-With Node.js 22+ and an authenticated GitHub CLI, run `node scripts/sync.mjs --check` to detect drift or `node scripts/sync.mjs --write` to update both READMEs and the homepage. Review the diff before publishing. The script checks four stable releases, the game count at the EasyGame release tag, and the EasyBook catalog totals. EasyLib, descriptions and artwork remain manual.
+The bot commits changes to both READMEs and the homepage directly to main. It refreshes stale sites and verifies both homepages against the checked-out file. A manual run on main forces both refreshes. Failed deployments are retried on the next run.
+
+The Worker fetches only the homepage from main, verifies SHA-256 and stores it in HOME KV with a bundled fallback. Configure the same `EASY_SERIES_REFRESH_KEY` secret on the Worker and in Actions. For changes to other assets or Worker code, run `npx wrangler deploy` and dispatch the workflow.
+
+With Node.js 22+ and an authenticated GitHub CLI, use `node scripts/sync.mjs --check` to detect drift or `node scripts/sync.mjs --write` to update local files.

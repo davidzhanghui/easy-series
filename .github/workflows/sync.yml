@@ -4,34 +4,71 @@ on:
   schedule:
     - cron: '17 1 * * *'
 
+concurrency:
+  group: easy-series-production
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write
+  pages: write
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
+    env:
+      PAGES: https://davidzhanghui.github.io/easy-series/
+      WORKER: https://easy-series.zkf15138.workers.dev
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - name: Generate and validate updates
+          ref: main
+      - name: Validate sources and publish catalog changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/sync.mjs --write
           git diff --check
-          git diff -- README.md README_ZH.md docs/index.html > easy-series.patch
-          if [ -s easy-series.patch ]; then
-            echo 'Updates available. Download the patch or run node scripts/sync.mjs --write.' >> "$GITHUB_STEP_SUMMARY"
-            git diff --stat >> "$GITHUB_STEP_SUMMARY"
+          git add -- README.md README_ZH.md docs/index.html
+          if git diff --cached --quiet; then
+            echo 'Catalog already current.' >> "$GITHUB_STEP_SUMMARY"
           else
-            echo 'Already up to date.' >> "$GITHUB_STEP_SUMMARY"
-            rm easy-series.patch
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+            git commit -m "chore: sync Easy Series releases and catalog totals"
+            git push origin HEAD:main
           fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: easy-series-update
-          path: easy-series.patch
-          if-no-files-found: ignore
-          retention-days: 14
+          echo "REV=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Rebuild GitHub Pages when stale
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A push using GITHUB_TOKEN does not start a branch-based Pages build.
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! bash scripts/check-site.sh "$PAGES" 1; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+      - name: Refresh Cloudflare when stale
+        if: ${{ !cancelled() && env.REV != '' }}
+        env:
+          REFRESH_KEY: ${{ secrets.EASY_SERIES_REFRESH_KEY }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! bash scripts/check-site.sh "$WORKER/" 1; then
+            : "${REFRESH_KEY:?Missing refresh key}"
+            digest=$(sha256sum docs/index.html | cut -d' ' -f1)
+            curl -fsS --max-time 25 --retry 3 --retry-all-errors --retry-delay 6 \
+              -X POST -H "Authorization: Bearer $REFRESH_KEY" -H "X-Content-SHA256: $digest" "$WORKER/__sync"
+          fi
+      - name: Verify both published homepages
+        if: ${{ !cancelled() && env.REV != '' }}
+        run: |
+          bash scripts/check-site.sh "$PAGES" 22 &
+          pages_pid=$!
+          bash scripts/check-site.sh "$WORKER/" 22 &
+          worker_pid=$!
+          failed=0
+          wait "$pages_pid" || failed=1
+          wait "$worker_pid" || failed=1
+          exit "$failed"

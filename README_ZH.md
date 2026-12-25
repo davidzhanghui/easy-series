@@ -42,16 +42,15 @@ MIT © [davidzhanghui](https://github.com/davidzhanghui)
 
 ## 自动同步
 
-[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) 每天北京时间 09:17 定时检查，也可手动运行。有变化时生成 `easy-series-update` 补丁，保留 14 天。工作流对仓库只有读取权限，不会提交或部署。
+[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) 每天北京时间 09:17 运行。脚本读取轻游、轻邮、轻吧、轻雀的最新正式发行版，从轻游发行标签提取游戏数，并核对轻书默认分支目录中的书目和篇数。来源异常或匹配数量不符时停止写入。轻阅、产品介绍与插图由人工维护。
 
-在本地安装 Node.js 22+ 和已登录的 GitHub CLI 后，可直接运行以下命令。
+有变化时，机器人只提交双语 README 和 `docs/index.html` 到 main。随后逐站比对首页，按需触发 Pages 构建和 Cloudflare 首页刷新，再校验线上文件。发布失败后，下一次运行会重试未同步的站点。手动在 main 运行可强制刷新两个站点。
+
+Cloudflare Worker 从 main 拉取首页，校验 SHA-256 后写入 HOME KV。KV 不可用时使用随 Worker 部署的静态首页。GitHub Actions 与 Worker 的同名密钥 `EASY_SERIES_REFRESH_KEY` 仅用于授权刷新。修改图片或 Worker 代码后，另行执行 `npx wrangler deploy` 并手动运行同步。
+
+本地需 Node.js 22+ 和已登录的 GitHub CLI。
 
 ```sh
 node scripts/sync.mjs --check  # 有差异或校验失败时返回非零
-node scripts/sync.mjs --write  # 更新双语 README 与静态首页
-git diff -- README.md README_ZH.md docs/index.html
+node scripts/sync.mjs --write  # 只更新本地文件
 ```
-
-脚本读取轻游、轻邮、轻吧、轻雀的最新正式发行版，从轻游发行标签中提取游戏数，并核对轻书默认分支目录中的书目和篇数。来源异常或匹配数量不符时停止写入。轻阅、产品介绍与插图由人工维护。
-
-如需自动创建 PR，可启用仓库的 Actions 创建 PR 权限，给同步任务授予 `contents: write` 和 `pull-requests: write`，仅在有差异时更新专用分支并创建或复用 PR。建议保留人工审核。合并到 main 后由 GitHub Pages 发布，再通过 main 的 push 工作流使用 Cloudflare 官方 Wrangler Action 与仓库密钥 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` 部署 docs。

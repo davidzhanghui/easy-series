@@ -4,6 +4,19 @@
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
   "assets": {
-    "directory": "./docs"
-  }
+    "directory": "./docs",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/__sync"
+    ]
+  },
+  "main": "worker.mjs",
+  "kv_namespaces": [
+    {
+      "binding": "HOME",
+      "id": "a93c24fcbdd54cfc8163d655b4c74a10"
+    }
+  ]
 }
