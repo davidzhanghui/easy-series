@@ -11,7 +11,7 @@
 
 ---
 
-**Easy Series (轻系列)** is the unified personal showcase for David's 6 local-first open-source applications across macOS, iOS, and Web. Every project prioritizes user ownership, zero mandatory cloud accounts, clean visual restraint, and native runtime performance.
+**Easy Series (轻系列)** is the unified personal showcase for David's 7 local-first open-source applications across macOS, iOS, and Web. Every project prioritizes user ownership, zero mandatory cloud accounts, clean visual restraint, and native runtime performance.
 
 ## Applications
 
@@ -23,6 +23,7 @@
 | **EasyMail** | 轻邮 | macOS 12+ · Rust + GPUI (`v1.2.1`) | Local-first multi-account email client with SQLite FTS5 search & CLI/MCP | [Site](https://easymail.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easymail/releases/latest) · [Repo](https://github.com/davidzhanghui/easymail) |
 | **EasyBar** | 轻吧 | macOS 15+ · Pure Swift (`v3.10.2`) | Violet selection toolbar, privacy-masked AI, editable snap stickers, NVMe SMART & 12-module Deck | [Site](https://easybar.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easybar/releases/latest) · [Repo](https://github.com/davidzhanghui/easybar) |
 | **EasyLark** | 轻雀 | macOS 12+ · Rust + GPUI + Metal (`v2.8.8`) | Local-first block document editor with boards, Excalidraw sketches, sheets & databases | [Site](https://easylark.zkf15138.workers.dev/) · [Release](https://github.com/davidzhanghui/easylark/releases/latest) · [Repo](https://github.com/davidzhanghui/easylark) |
+| **EasyChat** | 轻聊 | iOS 17+ & macOS 14+ · Swift 6 + Go | Zero-retention E2EE 1-on-1 chat (Signal libsignal v0.110.0), destroy-on-ack relay & 10 MB R2 chunks | [Site](https://easychat.zkf15138.workers.dev/) · [Repo](https://github.com/davidzhanghui/easychat) |
 
 ## Structure & Deployment
 
@@ -42,7 +43,7 @@ MIT © [davidzhanghui](https://github.com/davidzhanghui)
 
 ## Catalog sync
 
-[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) runs daily at 01:17 UTC. It validates four stable releases, the game count at the EasyGame release tag, and the EasyBook catalog totals. EasyLib, descriptions and artwork remain manual.
+[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) runs daily at 01:17 UTC. It validates four stable releases, the game count at the EasyGame release tag, and the EasyBook catalog totals. EasyLib, EasyChat, descriptions and artwork remain manual.
 
 The bot opens or reuses a PR from `automation/catalog-sync` for both READMEs and the homepage. A read-only job regenerates the expected Git tree from the original main commit. Only a matching bot PR with unchanged head and base can be squash-merged. The workflow deletes the merged branch and keeps failed PRs for inspection. If the pending branch differs from the expected update, resolve it before retrying. After merging or when the catalog is current, the workflow verifies both sites against main and refreshes stale pages. A manual run forces both refreshes.
 

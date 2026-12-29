@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>轻系列 · Easy Series — David 的本地优先开源软件作品集</title>
-  <meta name="description" content="轻系列（Easy Series）是独立开发者 David（@davidzhanghui）打造的 6 款本地优先开源软件作品集：轻阅 EasyLib、轻书 EasyBook、轻游 EasyGame、轻邮 EasyMail、轻吧 EasyBar、轻雀 EasyLark。" />
+  <meta name="description" content="轻系列（Easy Series）是独立开发者 David（@davidzhanghui）打造的 7 款本地优先开源软件作品集：轻阅 EasyLib、轻书 EasyBook、轻游 EasyGame、轻邮 EasyMail、轻吧 EasyBar、轻雀 EasyLark、轻聊 EasyChat。" />
   <meta property="og:title" content="轻系列 · Easy Series — Local-First Open-Source Software Suite" />
-  <meta property="og:description" content="轻于形，重于器。覆盖 macOS、iOS 与 Web 的 6 款克制、本地优先、原生性能开源软件。" />
+  <meta property="og:description" content="轻于形，重于器。覆盖 macOS、iOS 与 Web 的 7 款克制、本地优先、原生性能开源软件。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://easy-series.zkf15138.workers.dev/assets/previews/easylark.webp" />
   <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg" />
@@ -273,8 +273,23 @@
     }
     .dock-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
       gap: 10px;
+    }
+    .dock-grid .dock-item:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      gap: 14px;
+      padding: 12px 18px;
+      text-align: left;
+    }
+    .dock-grid .dock-item:last-child:nth-child(3n + 1) img {
+      width: 40px;
+      height: 40px;
+    }
+    .dock-grid .dock-item:last-child:nth-child(3n + 1) strong {
+      font-size: 14px;
     }
     .dock-item {
       display: flex;
@@ -756,17 +771,17 @@
           <div>
             <h1 data-i18n-html="heroTitle">轻于形，重于器 ——<br>把<em>控制权</em>留给你的本地优先软件</h1>
             <p class="hero-desc" data-i18n="heroDesc">
-              你好，我是 David。过去一段时间，我围绕阅读、拆书、邮件、写作、桌面效率与休闲游戏，陆续打磨了 6 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。
+              你好，我是 David。过去一段时间，我围绕阅读、拆书、邮件、写作、桌面效率、私密聊天与休闲游戏，陆续打磨了 7 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。
             </p>
             <div class="hero-ctas">
-              <a class="btn-primary" href="#products" data-i18n="heroCtaBrowse">探索全部 6 款作品 ↓</a>
+              <a class="btn-primary" href="#products" data-i18n="heroCtaBrowse">探索全部 7 款作品 ↓</a>
               <a class="btn-secondary" href="https://github.com/davidzhanghui/easy-series" target="_blank" rel="noopener" data-i18n="heroCtaRepo">查看本站源码</a>
             </div>
           </div>
 
           <div class="dock-panel" aria-label="Quick app switcher">
             <div class="dock-head">
-              <span data-i18n="dockLabel">EASY SERIES DOCK · 6 APPS</span>
+              <span data-i18n="dockLabel">EASY SERIES DOCK · 7 APPS</span>
               <span data-i18n="dockHint">点击定位作品</span>
             </div>
             <div class="dock-grid">
@@ -800,13 +815,18 @@
                 <strong data-i18n="dockLark">轻雀 EasyLark</strong>
                 <span>macOS</span>
               </button>
+              <button class="dock-item" type="button" data-jump="easychat">
+                <img src="assets/icons/easychat.svg" alt="EasyChat" />
+                <strong data-i18n="dockChat">轻聊 EasyChat</strong>
+                <span>iOS / macOS</span>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="facts">
           <div class="fact">
-            <b>6</b>
+            <b>7</b>
             <span data-i18n="fact1">已开源的轻系列独立应用</span>
           </div>
           <div class="fact">
@@ -830,14 +850,14 @@
         <div class="sec-head">
           <div>
             <div class="sec-kicker">PRODUCTS · 轻系列产品矩阵</div>
-            <h2 data-i18n="prodTitle">六件趁手的数字工具</h2>
+            <h2 data-i18n="prodTitle">七件趁手的数字工具</h2>
             <p class="sec-sub" data-i18n="prodSub">按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。</p>
           </div>
           <div class="filters" role="group" aria-label="Platform filter">
-            <button class="filter-pill active" type="button" data-filter="all" data-i18n="fAll">全部 (6)</button>
-            <button class="filter-pill" type="button" data-filter="macos" data-i18n="fMac">macOS (3)</button>
+            <button class="filter-pill active" type="button" data-filter="all" data-i18n="fAll">全部 (7)</button>
+            <button class="filter-pill" type="button" data-filter="macos" data-i18n="fMac">macOS (4)</button>
             <button class="filter-pill" type="button" data-filter="web" data-i18n="fWeb">Web / 桌面 (2)</button>
-            <button class="filter-pill" type="button" data-filter="ios" data-i18n="fIos">iOS (1)</button>
+            <button class="filter-pill" type="button" data-filter="ios" data-i18n="fIos">iOS (2)</button>
           </div>
         </div>
 
@@ -1043,6 +1063,39 @@
               </div>
             </div>
           </article>
+
+          <!-- 7. EasyChat -->
+          <article class="p-card" id="card-easychat" data-cat="ios macos">
+            <div class="p-cover">
+              <img src="assets/previews/easychat.webp" alt="EasyChat 轻聊 Preview" loading="lazy" />
+              <div class="p-badges">
+                <span class="badge">iOS 17+ · macOS 14+</span>
+                <span class="badge ver">MIT</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-head">
+                <img class="p-icon" src="assets/icons/easychat.svg" alt="EasyChat icon" />
+                <div class="p-title-wrap">
+                  <h3 class="p-title" data-i18n="pChatTitle">轻聊 · EasyChat</h3>
+                  <p class="p-tag" data-i18n="pChatTag">签收即销毁的端到端加密 1 对 1 原生私聊</p>
+                </div>
+              </div>
+              <p class="p-desc" data-i18n="pChatDesc">采用官方 Signal libsignal v0.110.0 与 Go + SQLite WAL 盲化中转服务。云端不存档案与明文，离线最长暂存 48 小时，签收确认后立即物理销毁，200 MB 视频按 10 MB 切片直传 Cloudflare R2。</p>
+              <div class="p-chips">
+                <span class="chip" data-i18n="pChatC1">Signal 端到端加密</span>
+                <span class="chip" data-i18n="pChatC2">签收即物理销毁</span>
+                <span class="chip" data-i18n="pChatC3">200MB 分片直传</span>
+              </div>
+              <div class="p-foot">
+                <span class="stack">Swift 6 · libsignal · Go</span>
+                <div class="p-links">
+                  <a class="link-btn primary" href="https://easychat.zkf15138.workers.dev/" target="_blank" rel="noopener" data-i18n="btnSite">产品主页</a>
+                  <a class="link-btn" href="https://github.com/davidzhanghui/easychat" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1152,6 +1205,14 @@
                 <td><code>v2.8.8</code></td>
                 <td class="t-links"><a href="https://easylark.zkf15138.workers.dev/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easylark/releases/latest" target="_blank" rel="noopener">DMG</a><a href="https://github.com/davidzhanghui/easylark" target="_blank" rel="noopener">GitHub</a></td>
               </tr>
+              <tr>
+                <td><div class="t-app"><img src="assets/icons/easychat.svg" alt="" /><span data-i18n="tChat">轻聊 EasyChat</span></div></td>
+                <td>iOS 17+ · macOS 14+</td>
+                <td><code>Swift 6 · libsignal · Go</code></td>
+                <td data-i18n="sChat">AES-256-GCM 加密库 + .ecbk</td>
+                <td><code>MIT</code></td>
+                <td class="t-links"><a href="https://easychat.zkf15138.workers.dev/" target="_blank" rel="noopener" data-i18n="lHome">主页</a><a href="https://github.com/davidzhanghui/easychat" target="_blank" rel="noopener">GitHub</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -1189,6 +1250,7 @@
         <a href="https://easymail.zkf15138.workers.dev/" target="_blank" rel="noopener">轻邮 EasyMail</a>
         <a href="https://easybar.zkf15138.workers.dev/" target="_blank" rel="noopener">轻吧 EasyBar</a>
         <a href="https://easylark.zkf15138.workers.dev/" target="_blank" rel="noopener">轻雀 EasyLark</a>
+        <a href="https://easychat.zkf15138.workers.dev/" target="_blank" rel="noopener">轻聊 EasyChat</a>
       </div>
     </div>
   </footer>
@@ -1201,15 +1263,15 @@
           navProducts: '产品矩阵', navPhilosophy: '设计哲学', navMatrix: '产品总览', navAbout: '关于作者',
           heroKicker: 'DAVIDZHANGHUI · 个人开源软件作品集',
           heroTitle: '轻于形，重于器 ——<br>把<em>控制权</em>留给你的本地优先软件',
-          heroDesc: '你好，我是 David。过去一段时间，我围绕阅读、拆书、邮件、写作、桌面效率与休闲游戏，陆续打磨了 6 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。',
-          heroCtaBrowse: '探索全部 6 款作品 ↓', heroCtaRepo: '查看本站源码',
-          dockLabel: 'EASY SERIES DOCK · 6 APPS', dockHint: '点击定位作品',
+          heroDesc: '你好，我是 David。过去一段时间，我围绕阅读、拆书、邮件、写作、桌面效率、私密聊天与休闲游戏，陆续打磨了 7 款「轻系列（Easy Series）」开源工具。没有强制账号，没有后台遥测，数据只存在你自己的设备里。',
+          heroCtaBrowse: '探索全部 7 款作品 ↓', heroCtaRepo: '查看本站源码',
+          dockLabel: 'EASY SERIES DOCK · 7 APPS', dockHint: '点击定位作品',
           dockLib: '轻阅 EasyLib', dockBook: '轻书 EasyBook', dockGame: '轻游 EasyGame',
-          dockMail: '轻邮 EasyMail', dockBar: '轻吧 EasyBar', dockLark: '轻雀 EasyLark',
+          dockMail: '轻邮 EasyMail', dockBar: '轻吧 EasyBar', dockLark: '轻雀 EasyLark', dockChat: '轻聊 EasyChat',
           fact1: '已开源的轻系列独立应用', fact2: '原生 Swift / Rust 与纯前端覆盖全平台',
           fact3: '云端账号绑定与行为追踪', fact4: '全部开源，可审计、可自编译',
-          prodTitle: '六件趁手的数字工具', prodSub: '按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。',
-          fAll: '全部 (6)', fMac: 'macOS (3)', fWeb: 'Web / 桌面 (2)', fIos: 'iOS (1)',
+          prodTitle: '七件趁手的数字工具', prodSub: '按日常场景拆分，彼此独立、克制聚焦，全部提供源码与实机构建。',
+          fAll: '全部 (7)', fMac: 'macOS (4)', fWeb: 'Web / 桌面 (2)', fIos: 'iOS (2)',
           btnSite: '产品主页',
           pLibTitle: '轻阅 · EasyLib', pLibTag: '暖纸陶土 iOS / iPadOS 阅读与 AI 伴读工作台',
           pLibDesc: '零第三方 Swift 依赖的本地优先阅读器。支持 EPUB/PDF/TXT、iPad 侧栏、AIHOT/RSS 端侧编译 EPUB、四协议 AI 伴读（含 Gemini）与私人命理六大体系排盘。',
@@ -1229,6 +1291,9 @@
           pLarkTitle: '轻雀 · EasyLark', pLarkTag: '轻盈书写，灵雀成篇 —— 本地块级文档编辑器',
           pLarkDesc: 'Rust + GPUI + Metal 直接绘制的纯本地全能文档空间。集块级富文本、60 套可编辑画板模板、Excalidraw 手绘草图、497 函数电子表格及 6 视图 10 万行多维表于单文件 SQLite。',
           pLarkC1: '文档+画板+草图', pLarkC2: '497 函数表格', pLarkC3: '单文件 SQLite',
+          pChatTitle: '轻聊 · EasyChat', pChatTag: '签收即销毁的端到端加密 1 对 1 原生私聊',
+          pChatDesc: '采用官方 Signal libsignal v0.110.0 与 Go + SQLite WAL 盲化中转服务。云端不存档案与明文，离线最长暂存 48 小时，签收确认后立即物理销毁，200 MB 视频按 10 MB 切片直传 Cloudflare R2。',
+          pChatC1: 'Signal 端到端加密', pChatC2: '签收即物理销毁', pChatC3: '200MB 分片直传',
           philTitle: '为什么做「轻系列」？', philSub: '软件越做越重，往往不是为了更好用，而是为了把你留在云端。轻系列试图往相反方向走一步。',
           ph1t: '本地优先', ph1d: '文档、邮件、电子书与读书笔记首先属于你的硬盘或浏览器存储。没有登录墙，断网也照常工作。',
           ph2t: '原生性能', ph2d: '桌面端优先使用 Swift 或 Rust + GPUI 直接绘制，Web 端尽量零构建、零冗余依赖，拒绝无谓的资源吞噬。',
@@ -1237,9 +1302,9 @@
           matTitle: '技术栈与存储一览',
           thApp: '产品', thPlat: '平台', thStack: '技术栈', thStore: '本地存储', thVer: '最新版本', thLinks: '直达',
           tLib: '轻阅 EasyLib', tBook: '轻书 EasyBook', tGame: '轻游 EasyGame',
-          tMail: '轻邮 EasyMail', tBar: '轻吧 EasyBar', tLark: '轻雀 EasyLark',
+          tMail: '轻邮 EasyMail', tBar: '轻吧 EasyBar', tLark: '轻雀 EasyLark', tChat: '轻聊 EasyChat',
           sLib: '本机沙盒 + JSON v2', sBook: '纯静态 + localStorage 主题', sGame: '纯静态 / localStorage',
-          sBar: '本机 Application Support', sLark: '单文件 SQLite (WAL)',
+          sBar: '本机 Application Support', sLark: '单文件 SQLite (WAL)', sChat: 'AES-256-GCM 加密库 + .ecbk',
           lHome: '主页',
           aboutBio: '独立开发者与开源爱好者，偏爱 Rust、Swift 与零冗余前端架构。如果你觉得「轻系列」里的某件小工具刚好能替你省下一点时间或减少一点噪音，欢迎在 GitHub 点亮 Star 或提出 Issue。',
           aboutGh: '访问 GitHub 主页', aboutRepo: '本站仓库',
@@ -1250,15 +1315,15 @@
           navProducts: 'Products', navPhilosophy: 'Philosophy', navMatrix: 'Overview', navAbout: 'About',
           heroKicker: 'DAVIDZHANGHUI · OPEN-SOURCE PORTFOLIO',
           heroTitle: 'Light in form, solid in craft —<br><em>local-first</em> software you actually own',
-          heroDesc: 'Hi, I am David. Across reading, book teardowns, email, writing, menu-bar productivity, and classic games, I crafted the 6 open-source apps of the Easy Series. No mandatory accounts, no telemetry—your data stays on your own devices.',
-          heroCtaBrowse: 'Explore All 6 Apps ↓', heroCtaRepo: 'Site Source',
-          dockLabel: 'EASY SERIES DOCK · 6 APPS', dockHint: 'Jump to app',
+          heroDesc: 'Hi, I am David. Across reading, book teardowns, email, writing, menu-bar productivity, private chat, and classic games, I crafted the 7 open-source apps of the Easy Series. No mandatory accounts, no telemetry—your data stays on your own devices.',
+          heroCtaBrowse: 'Explore All 7 Apps ↓', heroCtaRepo: 'Site Source',
+          dockLabel: 'EASY SERIES DOCK · 7 APPS', dockHint: 'Jump to app',
           dockLib: 'EasyLib · Reader', dockBook: 'EasyBook · Teardowns', dockGame: 'EasyGame · Arcade',
-          dockMail: 'EasyMail · Client', dockBar: 'EasyBar · Toolbar', dockLark: 'EasyLark · Docs',
+          dockMail: 'EasyMail · Client', dockBar: 'EasyBar · Toolbar', dockLark: 'EasyLark · Docs', dockChat: 'EasyChat · E2EE',
           fact1: 'Independent open-source Easy Series apps', fact2: 'Native Swift / Rust & zero-bloat web apps',
           fact3: 'Mandatory cloud accounts or trackers', fact4: 'MIT licensed, auditable & self-buildable',
-          prodTitle: 'Six Focused Tools for Everyday Work', prodSub: 'Split cleanly by daily workflow—self-contained, restrained, and shipped with source and builds.',
-          fAll: 'All (6)', fMac: 'macOS (3)', fWeb: 'Web / Desktop (2)', fIos: 'iOS (1)',
+          prodTitle: 'Seven Focused Tools for Everyday Work', prodSub: 'Split cleanly by daily workflow—self-contained, restrained, and shipped with source and builds.',
+          fAll: 'All (7)', fMac: 'macOS (4)', fWeb: 'Web / Desktop (2)', fIos: 'iOS (2)',
           btnSite: 'Homepage',
           pLibTitle: 'EasyLib · 轻阅', pLibTag: 'Warm Editorial iOS / iPadOS reader & AI study workspace',
           pLibDesc: 'Zero-dependency local-first reader featuring EPUB/PDF/TXT, iPad sidebar, on-device AIHOT/RSS-to-EPUB, 4-protocol AI (incl. Gemini), and 6-system offline metaphysics charting.',
@@ -1278,6 +1343,9 @@
           pLarkTitle: 'EasyLark · 轻雀', pLarkTag: 'Write light, let ideas take flight — local block editor',
           pLarkDesc: 'Native macOS editor rendered directly with Rust, GPUI, and Metal. Combines rich blocks, 60 editable board templates, Excalidraw sketches, a 497-function spreadsheet, and a 100K-row 6-view database in one SQLite file.',
           pLarkC1: 'Docs + Boards + Sketch', pLarkC2: '497 Functions', pLarkC3: 'Single SQLite File',
+          pChatTitle: 'EasyChat · 轻聊', pChatTag: 'Zero-retention E2EE 1-on-1 private chat',
+          pChatDesc: 'Powered by official Signal libsignal v0.110.0 and a Go + SQLite WAL blind relay. Zero profiles or plaintext on the server, 48h max offline TTL, immediate physical delete on ClientAck, and 200 MB videos streamed in 10 MB chunks to Cloudflare R2.',
+          pChatC1: 'Signal E2EE', pChatC2: 'Destroy on Ack', pChatC3: '200 MB R2 Chunks',
           philTitle: 'Why the Easy Series?', philSub: 'Software keeps getting heavier—rarely to serve you better, mostly to keep you tethered to a cloud. Easy Series walks the other way.',
           ph1t: 'Local-First', ph1d: 'Your notes, emails, books, and reading highlights live on your own disk or browser first. No login walls, fully usable offline.',
           ph2t: 'Native Speed', ph2d: 'Built with native Swift or Rust + GPUI on desktop and lean, dependency-light web standards online.',
@@ -1286,9 +1354,9 @@
           matTitle: 'Tech Stack & Storage Overview',
           thApp: 'Product', thPlat: 'Platform', thStack: 'Tech Stack', thStore: 'Local Storage', thVer: 'Latest', thLinks: 'Links',
           tLib: 'EasyLib · 轻阅', tBook: 'EasyBook · 轻书', tGame: 'EasyGame · 轻游',
-          tMail: 'EasyMail · 轻邮', tBar: 'EasyBar · 轻吧', tLark: 'EasyLark · 轻雀',
+          tMail: 'EasyMail · 轻邮', tBar: 'EasyBar · 轻吧', tLark: 'EasyLark · 轻雀', tChat: 'EasyChat · 轻聊',
           sLib: 'Local Sandbox + JSON v2', sBook: 'Static HTML + localStorage Theme', sGame: 'Static Assets / localStorage',
-          sBar: 'Local Application Support', sLark: 'Single SQLite File (WAL)',
+          sBar: 'Local Application Support', sLark: 'Single SQLite File (WAL)', sChat: 'AES-256-GCM Vault + .ecbk',
           lHome: 'Site',
           aboutBio: 'Indie developer & open-source builder fond of Rust, Swift, and zero-bloat web software. If any tool in the Easy Series saves you a minute or cuts a little digital noise, feel free to star the repo or open an issue on GitHub.',
           aboutGh: 'GitHub Profile', aboutRepo: 'This Site Repo',
@@ -1350,7 +1418,8 @@
           btn.classList.toggle('active', btn.getAttribute('data-filter') === cat);
         });
         cards.forEach(function (card) {
-          const match = cat === 'all' || card.getAttribute('data-cat') === cat;
+          const cats = (card.getAttribute('data-cat') || '').split(/\s+/).filter(Boolean);
+          const match = cat === 'all' || cats.includes(cat);
           card.hidden = !match;
         });
       }

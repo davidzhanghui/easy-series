@@ -11,7 +11,7 @@
 
 ---
 
-**轻系列（Easy Series）** 是作者 David 面向 macOS、iOS 与 Web 打造的 6 款本地优先开源软件统一门户。每一款产品都坚持数据留在本机、无强制账号与云端追踪、克制打磨的界面与原生响应速度。
+**轻系列（Easy Series）** 是作者 David 面向 macOS、iOS 与 Web 打造的 7 款本地优先开源软件统一门户。每一款产品都坚持数据留在本机、无强制账号与云端追踪、克制打磨的界面与原生响应速度。
 
 ## 轻系列矩阵
 
@@ -23,6 +23,7 @@
 | **轻邮** | EasyMail | macOS 12+ · Rust + GPUI (`v1.2.1`) | 本地优先多账号桌面邮件客户端，SQLite FTS5 秒搜与 CLI/MCP 归档 | [产品主页](https://easymail.zkf15138.workers.dev/) · [下载发行版](https://github.com/davidzhanghui/easymail/releases/latest) · [GitHub](https://github.com/davidzhanghui/easymail) |
 | **轻吧** | EasyBar | macOS 15+ · Pure Swift (`v3.10.2`) | 紫罗兰新主题划词悬浮工具条、隐私脱敏 AI 翻译、可编辑标注贴纸、NVMe SMART 与 12 模块 Deck | [产品主页](https://easybar.zkf15138.workers.dev/) · [下载发行版](https://github.com/davidzhanghui/easybar/releases/latest) · [GitHub](https://github.com/davidzhanghui/easybar) |
 | **轻雀** | EasyLark | macOS 12+ · Rust + GPUI + Metal (`v2.8.8`) | 纯本地块级文档编辑器，融合画板、Excalidraw 草图、电子表格与多维表 | [产品主页](https://easylark.zkf15138.workers.dev/) · [下载发行版](https://github.com/davidzhanghui/easylark/releases/latest) · [GitHub](https://github.com/davidzhanghui/easylark) |
+| **轻聊** | EasyChat | iOS 17+ & macOS 14+ · Swift 6 + Go | 零留存端到端加密 1 对 1 私聊（Signal libsignal v0.110.0）、签收即销毁与 10 MB R2 分片直传 | [产品主页](https://easychat.zkf15138.workers.dev/) · [GitHub](https://github.com/davidzhanghui/easychat) |
 
 ## 目录结构与部署
 
@@ -42,7 +43,7 @@ MIT © [davidzhanghui](https://github.com/davidzhanghui)
 
 ## 自动同步
 
-[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) 每天北京时间 09:17 运行。脚本读取轻游、轻邮、轻吧、轻雀的最新正式发行版，从轻游发行标签提取游戏数，并核对轻书默认分支目录中的书目和篇数。来源异常或匹配数量不符时停止写入。轻阅、产品介绍与插图由人工维护。
+[GitHub Actions](https://github.com/davidzhanghui/easy-series/actions/workflows/sync.yml) 每天北京时间 09:17 运行。脚本读取轻游、轻邮、轻吧、轻雀的最新正式发行版，从轻游发行标签提取游戏数，并核对轻书默认分支目录中的书目和篇数。来源异常或匹配数量不符时停止写入。轻阅、轻聊、产品介绍与插图由人工维护。
 
 有变化时，机器人将双语 README 和 `docs/index.html` 的更新推到 `automation/catalog-sync`，创建或复用 PR。独立只读任务从原始 main 再次拉取数据并生成文件，核对整棵 Git 文件树。仅在校验通过、分支未变且 PR 属于本仓库机器人时，工作流才会自动 Squash 合并并删除临时分支。校验失败会保留 PR，若已有分支内容与预期不同，请检查该 PR 后再重试。合并后或目录已是最新时，工作流从 main 核对两个站点，按需刷新。手动运行可强制刷新。
 
